@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio <%= profile.name %> - <%= profile.title %>. Lihat proyek, keahlian, dan pengalaman saya.">
+    <meta name="keywords" content="portfolio, web developer, full stack, Node.js, Express, EJS, Indonesia">
+    <meta name="author" content="<%= profile.name %>">
+    <title><%= profile.name %> | <%= profile.title %></title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- ==================== PRELOADER ==================== -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-logo"><%= profile.initials %></div>
+            <div class="preloader-bar"><div class="preloader-progress"></div></div>
+        </div>
+    </div>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <header>
+        <nav id="navbar" class="navbar" aria-label="Main navigation">
+            <div class="container nav-container">
+                <a href="#home" class="nav-logo" aria-label="Home">
+                    <span class="logo-text"><%= profile.initials %></span>
+                </a>
+
+                <ul id="nav-menu" class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+
+                <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="home" class="hero-section">
+            <div class="hero-particles" id="hero-particles"></div>
+            <div class="hero-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+                <div class="shape shape-5"></div>
+            </div>
+            <div class="container hero-container">
+                <div class="hero-content" data-scroll="fade-up">
+                    <p class="hero-greeting">
+                        <span class="greeting-wave">👋</span> Halo, Saya
+                    </p>
+                    <h1 class="hero-name">
+                        <span class="gradient-text"><%= profile.name %></span>
+                    </h1>
+                    <div class="hero-title-wrapper">
+                        <span class="hero-title-prefix">Seorang </span>
+                        <span id="typed-text" class="typed-text"></span>
+                        <span class="cursor">|</span>
+                    </div>
+                    <p class="hero-description">
+                        IT Professional & Web Developer dengan keahlian di IT Support, Database Management, dan pengembangan aplikasi web Full-Stack.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary" id="btn-projects">
+                            <i class="fa-solid fa-rocket"></i> Lihat Proyek
+                        </a>
+                        <a href="#contact" class="btn btn-outline" id="btn-contact">
+                            <i class="fa-solid fa-envelope"></i> Hubungi Saya
+                        </a>
+                    </div>
+                    <div class="hero-social">
+                        <a href="<%= profile.github %>" class="social-link" aria-label="GitHub" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="<%= profile.linkedin %>" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="<%= profile.instagram %>" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="<%= profile.twitter %>" class="social-link" aria-label="Twitter" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator" aria-hidden="true">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <span>Scroll Down</span>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT SECTION ==================== -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="section-header" data-scroll="fade-up">
+                    <span class="section-tag"><i class="fa-solid fa-user"></i> Tentang Saya</span>
+                    <h2 class="section-title">Kenali Saya Lebih Dekat</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-image" data-scroll="fade-right">
+                        <div class="about-photo-wrapper">
+                            <div class="about-photo-placeholder">
+                                <% if (profile.image) { %>
+                                    <img src="<%= profile.image %>" alt="<%= profile.name %>" class="about-photo">
+                                <% } else { %>
+                                    <span><%= profile.initials %></span>
+                                <% } %>
+                            </div>
+                            <div class="about-photo-decoration"></div>
+                            <div class="about-photo-dots"></div>
+                        </div>
+                    </div>
+
+                    <div class="about-content" data-scroll="fade-left">
+                        <h3 class="about-subtitle">
+                            <span class="gradient-text"><%= profile.title %></span> yang berdomisili di <%= profile.location %>
+                        </h3>
+                        <p class="about-text"><%= profile.bio %></p>
+                        <p class="about-text"><%= profile.bio2 %></p>
+
+                        <div class="about-info-grid">
+                            <div class="about-info-item">
+                                <i class="fa-solid fa-envelope"></i>
+                                <div>
+                                    <span class="info-label">Email</span>
+                                    <span class="info-value"><%= profile.email %></span>
+                                </div>
+                            </div>
+                            <div class="about-info-item">
+                                <i class="fa-solid fa-phone"></i>
+                                <div>
+                                    <span class="info-label">Telepon</span>
+                                    <span class="info-value"><%= profile.phone %></span>
+                                </div>
+                            </div>
+                            <div class="about-info-item">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <div>
+                                    <span class="info-label">Lokasi</span>
+                                    <span class="info-value"><%= profile.location %></span>
+                                </div>
+                            </div>
+                            <div class="about-info-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <div>
+                                    <span class="info-label">Status</span>
+                                    <span class="info-value available">Tersedia untuk Hire</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://www.linkedin.com/in/amarsyahsusantoputra" target="_blank" rel="noopener" class="btn btn-primary">
+                            <i class="fa-brands fa-linkedin-in"></i> LinkedIn Profile
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid" data-scroll="fade-up">
+                    <% stats.forEach(function(stat) { %>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="<%= stat.icon %>"></i></div>
+                        <div class="stat-number" data-target="<%= stat.number %>" data-suffix="<%= stat.suffix %>">0<%= stat.suffix %></div>
+                        <div class="stat-label"><%= stat.label %></div>
+                    </div>
+                    <% }); %>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SKILLS SECTION ==================== -->
+        <section id="skills" class="section skills-section">
+            <div class="container">
+                <div class="section-header" data-scroll="fade-up">
+                    <span class="section-tag"><i class="fa-solid fa-code"></i> Keahlian</span>
+                    <h2 class="section-title">Teknologi & Keahlian</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- Skill Bars -->
+                    <div class="skills-bars" data-scroll="fade-right">
+                        <% Object.keys(skills).forEach(function(category) { %>
+                        <div class="skill-category">
+                            <h3 class="skill-category-title"><%= category %></h3>
+                            <% skills[category].forEach(function(skill) { %>
+                            <div class="skill-item">
+                                <div class="skill-header">
+                                    <span class="skill-name">
+                                        <i class="<%= skill.icon %>"></i>
+                                        <%= skill.name %>
+                                    </span>
+                                    <span class="skill-percent"><%= skill.percent %>%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="<%= skill.percent %>"></div>
+                                </div>
+                            </div>
+                            <% }); %>
+                        </div>
+                        <% }); %>
+                    </div>
+
+                    <!-- Tech Badges -->
+                    <div class="tech-badges" data-scroll="fade-left">
+                        <h3 class="skill-category-title">Tech Stack</h3>
+                        <div class="badges-grid">
+                            <% 
+                            let allSkills = [];
+                            Object.keys(skills).forEach(function(cat) {
+                                skills[cat].forEach(function(s) {
+                                    allSkills.push(s);
+                                });
+                            });
+                            allSkills.forEach(function(skill, idx) {
+                            %>
+                            <div class="badge-item" data-scroll-delay="<%= idx * 100 %>">
+                                <i class="<%= skill.icon %>"></i>
+                                <span><%= skill.name %></span>
+                            </div>
+                            <% }); %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EXPERIENCE SECTION ==================== -->
+        <section id="experience" class="section experience-section">
+            <div class="container">
+                <div class="section-header" data-scroll="fade-up">
+                    <span class="section-tag"><i class="fa-solid fa-briefcase"></i> Pengalaman</span>
+                    <h2 class="section-title">Perjalanan Karir Saya</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-line"></div>
+                    <% experiences.forEach(function(exp, idx) { %>
+                    <div class="timeline-item <%= idx % 2 === 0 ? 'left' : 'right' %>" data-scroll="<%= idx % 2 === 0 ? 'fade-right' : 'fade-left' %>">
+                        <div class="timeline-dot">
+                            <i class="<%= exp.icon %>"></i>
+                        </div>
+                        <div class="timeline-card">
+                            <div class="timeline-card-header">
+                                <h3 class="timeline-title"><%= exp.title %></h3>
+                                <span class="timeline-company">
+                                    <i class="fa-solid fa-building"></i>
+                                    <%= exp.company %>
+                                </span>
+                                <% if (exp.location) { %>
+                                <span class="timeline-period" style="color: var(--accent-cyan);">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <%= exp.location %>
+                                </span>
+                                <% } %>
+                                <span class="timeline-period">
+                                    <i class="fa-regular fa-calendar"></i>
+                                    <%= exp.period %>
+                                </span>
+                            </div>
+                            <p class="timeline-description"><%= exp.description %></p>
+                            <ul class="timeline-highlights">
+                                <% exp.highlights.forEach(function(highlight) { %>
+                                <li><i class="fa-solid fa-check"></i> <%= highlight %></li>
+                                <% }); %>
+                            </ul>
+                        </div>
+                    </div>
+                    <% }); %>
+                </div>
+
+                <!-- Education & Organizations -->
+                <div class="edu-org-grid" data-scroll="fade-up">
+                    <div class="education-column">
+                        <h3 class="subsection-title"><i class="fa-solid fa-graduation-cap"></i> Pendidikan</h3>
+                        <div class="education-cards">
+                            <% education.forEach(function(edu) { %>
+                            <div class="education-card">
+                                <div class="education-icon"><i class="<%= edu.icon %>"></i></div>
+                                <div class="education-info">
+                                    <h4><%= edu.degree %></h4>
+                                    <p><%= edu.school %></p>
+                                    <span class="education-period"><%= edu.period %></span>
+                                    <% if (edu.highlights && edu.highlights.length > 0) { %>
+                                    <ul class="edu-highlights">
+                                        <% edu.highlights.forEach(function(h) { %>
+                                        <li><i class="fa-solid fa-certificate"></i> <%= h %></li>
+                                        <% }); %>
+                                    </ul>
+                                    <% } %>
+                                </div>
+                            </div>
+                            <% }); %>
+                        </div>
+                    </div>
+
+                    <div class="organization-column">
+                        <h3 class="subsection-title"><i class="fa-solid fa-shield-halved"></i> Organisasi</h3>
+                        <div class="education-cards">
+                            <% organizations.forEach(function(org) { %>
+                            <div class="education-card">
+                                <div class="education-icon"><i class="<%= org.icon %>"></i></div>
+                                <div class="education-info">
+                                    <h4><%= org.title %></h4>
+                                    <p><%= org.company %></p>
+                                    <span class="education-period"><%= org.period %></span>
+                                </div>
+                            </div>
+                            <% }); %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PROJECTS SECTION ==================== -->
+        <section id="projects" class="section projects-section">
+            <div class="container">
+                <div class="section-header" data-scroll="fade-up">
+                    <span class="section-tag"><i class="fa-solid fa-folder-open"></i> Proyek</span>
+                    <h2 class="section-title">Proyek Terbaru Saya</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <!-- Filter Buttons - hidden since only 1 project -->
+
+                <!-- Projects Grid -->
+                <div class="projects-grid">
+                    <% projects.forEach(function(project, idx) { %>
+                    <article class="project-card" data-category="<%= project.category %>" data-scroll="fade-up" data-scroll-delay="<%= idx * 100 %>">
+                        <div class="project-image" style="background: <%= project.color %>;">
+                            <div class="project-image-icon">
+                                <i class="<%= project.icon %>"></i>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="<%= project.link %>" class="project-btn" aria-label="Visit Project" target="<%= project.link !== '#' ? '_blank' : '_self' %>" rel="noopener">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Kunjungi
+                                </a>
+                                <% if (project.source && project.source !== '#') { %>
+                                <a href="<%= project.source %>" class="project-btn" aria-label="Source Code" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-github"></i> Source
+                                </a>
+                                <% } %>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title"><%= project.title %></h3>
+                            <p class="project-description"><%= project.description %></p>
+                            <div class="project-tags">
+                                <% project.tags.forEach(function(tag) { %>
+                                <span class="project-tag"><%= tag %></span>
+                                <% }); %>
+                            </div>
+                        </div>
+                    </article>
+                    <% }); %>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT SECTION ==================== -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="section-header" data-scroll="fade-up">
+                    <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Kontak</span>
+                    <h2 class="section-title">Mari Bekerja Sama</h2>
+                    <div class="section-line"></div>
+                    <p class="section-subtitle">Punya proyek menarik? Jangan ragu untuk menghubungi saya!</p>
+                </div>
+
+                <div class="contact-info-only" data-scroll="fade-up">
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="contact-card-content">
+                            <h4>Email</h4>
+                            <a href="mailto:<%= profile.email %>"><%= profile.email %></a>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="contact-card-content">
+                            <h4>Telepon</h4>
+                            <a href="tel:<%= profile.phone %>"><%= profile.phone %></a>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="contact-card-content">
+                            <h4>Lokasi</h4>
+                            <p><%= profile.location %></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-socials">
+                        <h4>Ikuti Saya</h4>
+                        <div class="contact-social-links">
+                            <a href="<%= profile.github %>" class="contact-social-link" aria-label="GitHub" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                            <a href="<%= profile.linkedin %>" class="contact-social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                            <a href="<%= profile.instagram %>" class="contact-social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                            <a href="<%= profile.twitter %>" class="contact-social-link" aria-label="Twitter" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-x-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="footer-logo"><%= profile.initials %></a>
+                    <p class="footer-description">
+                        Membangun solusi digital yang inovatif dan berkesan. Mari wujudkan ide Anda bersama saya.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="<%= profile.github %>" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="<%= profile.linkedin %>" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="<%= profile.instagram %>" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="<%= profile.twitter %>" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-envelope"></i> <%= profile.email %></li>
+                        <li><i class="fa-solid fa-phone"></i> <%= profile.phone %></li>
+                        <li><i class="fa-solid fa-location-dot"></i> <%= profile.location %></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <%= new Date().getFullYear() %> <%= profile.name %>. All rights reserved.</p>
+                <p>Built with <i class="fa-solid fa-heart" style="color: #ec4899;"></i> and Node.js</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+{
+  "profile": {
+    "name": "Amarsyah Susanto Putra",
+    "initials": "ASP",
+    "title": "Information System Graduate & IT Professional",
+    "bio": "Fresh graduate Sistem Informasi dari Universitas Gunadarma (IPK 3.81/4.00) dengan pengalaman di IT Support, IT Administration, dan pengembangan web. Mahir menggunakan HTML, CSS, JavaScript, PHP, MySQL, dan Node.js, serta berpengalaman dalam manajemen database dan dukungan teknis.",
+    "bio2": "Terlatih sebagai fast learner dan adaptive team player, saya sangat termotivasi untuk berkontribusi di bidang IT dengan membangun solusi digital yang efisien, aman, dan bernilai tinggi bagi pengguna.",
+    "email": "amarsusanto32@gmail.com",
+    "phone": "+62 878 7819 5278",
+    "location": "Bekasi, Jawa Barat, Indonesia",
+    "github": "#",
+    "linkedin": "https://www.linkedin.com/in/amarsyahsusantoputra",
+    "instagram": "#",
+    "twitter": "#",
+    "image": "/images/profile.png"
+  },
+  "stats": [
+    {
+      "number": 4,
+      "suffix": "+",
+      "label": "Tahun Pengalaman",
+      "icon": "fa-solid fa-briefcase"
+    },
+    {
+      "number": 1,
+      "suffix": "",
+      "label": "Live Project",
+      "icon": "fa-solid fa-rocket"
+    },
+    {
+      "number": 3.81,
+      "suffix": "",
+      "label": "IPK Gunadarma",
+      "icon": "fa-solid fa-graduation-cap"
+    },
+    {
+      "number": 6,
+      "suffix": "",
+      "label": "Pengalaman Karir",
+      "icon": "fa-solid fa-building"
+    }
+  ],
+  "skills": {
+    "Frontend": [
+      {
+        "name": "HTML5",
+        "percent": 92,
+        "icon": "fa-brands fa-html5"
+      },
+      {
+        "name": "CSS3",
+        "percent": 88,
+        "icon": "fa-brands fa-css3-alt"
+      },
+      {
+        "name": "JavaScript",
+        "percent": 82,
+        "icon": "fa-brands fa-js"
+      }
+    ],
+    "Backend": [
+      {
+        "name": "PHP",
+        "percent": 85,
+        "icon": "fa-brands fa-php"
+      },
+      {
+        "name": "Node.js",
+        "percent": 80,
+        "icon": "fa-brands fa-node-js"
+      },
+      {
+        "name": "Go",
+        "percent": 60,
+        "icon": "fa-solid fa-code"
+      },
+      {
+        "name": "MySQL",
+        "percent": 87,
+        "icon": "fa-solid fa-database"
+      }
+    ],
+    "Tools": [
+      {
+        "name": "Git & GitHub",
+        "percent": 82,
+        "icon": "fa-brands fa-github"
+      },
+      {
+        "name": "Microsoft Office",
+        "percent": 90,
+        "icon": "fa-regular fa-file-excel"
+      }
+    ]
+  },
+  "experiences": [
+    {
+      "title": "IT Administrator",
+      "company": "Direktorat Jenderal Pemasyarakatan",
+      "location": "Jakarta Pusat",
+      "period": "Nov 2025 – Mei 2026",
+      "icon": "fa-solid fa-building-shield",
+      "description": "Mengelola database dan infrastruktur IT untuk mendukung operasional sistem informasi lembaga pemerintah.",
+      "highlights": [
+        "Mengelola database MySQL serta menjaga integritas dan ketersediaan data",
+        "Memberikan dukungan teknis kepada pengguna internal, termasuk troubleshooting sistem dan bantuan akun",
+        "Membantu menjaga keamanan data dan sistem informasi",
+        "Berkoordinasi dengan tim IT untuk menyelesaikan kendala teknis",
+        "Melakukan verifikasi sistem setelah pembaruan untuk memastikan aplikasi berfungsi dengan baik",
+        "Memvalidasi kebutuhan pengguna sebelum implementasi"
+      ]
+    },
+    {
+      "title": "Data Entry (Freelance)",
+      "company": "Freelance",
+      "location": "Bekasi, Jawa Barat",
+      "period": "Sep 2025 – Sekarang",
+      "icon": "fa-solid fa-keyboard",
+      "description": "Memasukkan, memverifikasi, dan mengelola akurasi data informasi klien secara mandiri.",
+      "highlights": [
+        "Memasukkan dan mengelola data secara akurat dan tepat waktu",
+        "Memverifikasi serta memperbarui informasi data secara berkala",
+        "Menyusun laporan data sederhana sesuai kebutuhan klien"
+      ]
+    },
+    {
+      "title": "IT Support Intern",
+      "company": "RSUD Jatisampurna",
+      "location": "Bekasi, Jawa Barat",
+      "period": "Nov 2024 – Jan 2025",
+      "icon": "fa-solid fa-house-medical",
+      "description": "Mendukung operasional teknologi rumah sakit dan mengembangkan website layanan kesehatan berbasis PHP & MySQL.",
+      "highlights": [
+        "Membantu troubleshooting hardware dan printer untuk operasional harian rumah sakit",
+        "Instalasi Wi-Fi dan pengaturan kabel LAN",
+        "Melakukan data entry ke sistem internal serta validasi keakuratan data",
+        "Mengembangkan website layanan rumah sakit menggunakan PHP dan MySQL",
+        "Melakukan functional testing pada aplikasi internal sebelum deployment",
+        "Mendokumentasikan bug, system issues, dan testing results"
+      ]
+    },
+    {
+      "title": "Front End & Back End Developer",
+      "company": "Dicoding Indonesia (Kampus Merdeka)",
+      "location": "Indonesia",
+      "period": "Feb 2024 – Jun 2024",
+      "icon": "fa-solid fa-laptop-code",
+      "description": "Program akselerasi Study Independent Kampus Merdeka – Full Stack Web Development.",
+      "highlights": [
+        "Mempelajari HTML, CSS, dan JavaScript secara mendalam",
+        "Membangun layout responsif menggunakan frontend libraries/frameworks",
+        "Menggunakan Git dan Webpack untuk versioning dan manajemen asset",
+        "Mempelajari pengembangan server-side dan integrasi database menggunakan Node.js",
+        "Membuat RESTful API menggunakan Hapi Framework",
+        "Menyelesaikan capstone project berupa aplikasi web full-stack bersertifikat resmi"
+      ]
+    },
+    {
+      "title": "Laboratory Assistant",
+      "company": "Laboratorium Sistem Informasi – Universitas Gunadarma",
+      "location": "Depok, Jawa Barat",
+      "period": "Agu 2022 – Feb 2023",
+      "icon": "fa-solid fa-flask",
+      "description": "Mendampingi dosen dan mahasiswa dalam pelaksanaan sesi praktikum Sistem Informasi.",
+      "highlights": [
+        "Membantu dosen dalam memandu sesi praktikum Sistem Informasi",
+        "Membimbing mahasiswa menggunakan software dan tools selama praktikum",
+        "Mengelola dan menilai tugas praktikum mahasiswa",
+        "Menyusun soal pre-test dan post-test",
+        "Memastikan seluruh peralatan lab berfungsi dengan baik"
+      ]
+    },
+    {
+      "title": "Chief Operating Officer",
+      "company": "Indonesia Poenja",
+      "location": "Bekasi, Jawa Barat",
+      "period": "Sep 2021 – Feb 2022",
+      "icon": "fa-solid fa-briefcase",
+      "description": "Mengelola operasional produksi, distribusi, dan strategi pemasaran bisnis.",
+      "highlights": [
+        "Mengelola operasional produksi harian dan distribusi produk",
+        "Meningkatkan efisiensi pengemasan dan alur kerja operasional",
+        "Mendukung strategi ekspansi pasar kampus",
+        "Terlibat dalam negosiasi vendor dan mitra komunitas"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Katalog PROPAS – Ditjenpas",
+      "description": "Website katalog produk resmi Direktorat Jenderal Pemasyarakatan (Ditjenpas) yang menampilkan produk-produk dari seluruh unit kerja. Dilengkapi fitur pencarian, filter kategori & wilayah, dark mode, multi-bahasa, serta sistem admin untuk manajemen produk.",
+      "category": "web",
+      "tags": ["HTML5", "CSS3", "JavaScript", "Firebase", "Responsive"],
+      "color": "linear-gradient(135deg, #1a56db, #0ea5e9)",
+      "icon": "fa-solid fa-store",
+      "link": "https://propas.kemandirian.com/",
+      "source": "#"
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Information System (S.Kom)",
+      "school": "Universitas Gunadarma – Depok, Jawa Barat",
+      "period": "Sep 2021 – Jul 2025 | IPK: 3.81/4.00",
+      "icon": "fa-solid fa-graduation-cap",
+      "highlights": [
+        "BNSP Certified Programmer – LSP Universitas Gunadarma",
+        "Kompetensi: OOP, Algoritma, Struktur Data, Database (MySQL/SQL), Software Development, Software Testing, Debugging, Code Documentation"
+      ]
+    },
+    {
+      "degree": "High School Diploma – IPA",
+      "school": "SMA Negeri 7 Kota Bekasi",
+      "period": "Jun 2018 – Mei 2021",
+      "icon": "fa-solid fa-school",
+      "highlights": []
+    }
+  ],
+  "organizations": [
+    {
+      "title": "Security Staff",
+      "company": "Volunteer – FIKTI Space 2.0, Universitas Gunadarma",
+      "period": "Jan 2023 – Jul 2023",
+      "icon": "fa-solid fa-shield-halved",
+      "description": "Menjaga keamanan dan ketertiban acara kampus sebagai bagian dari tim keamanan sukarela.",
+      "highlights": [
+        "Membuat dan menegakkan regulasi serta prosedur keamanan acara",
+        "Membimbing peserta mengenai prosedur keselamatan",
+        "Melakukan patroli keamanan dan memastikan kenyamanan publik di area acara",
+        "Berkolaborasi dalam tim keamanan 5 anggota"
+      ]
+    }
+  ]
+}

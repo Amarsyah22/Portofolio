@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Portofolio ASP</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-header">
+            <a href="/" class="sidebar-logo" target="_blank">ASP</a>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link" data-tab="profile">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>Profil Saya</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link" data-tab="skills">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Keahlian (Skills)</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link" data-tab="experience">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Pengalaman</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link" data-tab="projects">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <span>Proyek</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link" data-tab="education">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Pendidikan</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link" data-tab="organization">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Organisasi</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link" data-tab="messages">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Pesan Masuk</span>
+                    <% if (messages.length > 0) { %>
+                        <span id="msg-badge-count" style="background: var(--accent-pink); color: white; padding: 2px 6px; font-size: 0.75rem; border-radius: var(--radius-sm); margin-left: auto;"><%= messages.length %></span>
+                    <% } %>
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="/admin/logout" class="btn-logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="admin-main">
+        <header class="admin-header">
+            <div>
+                <h1>Admin Panel</h1>
+                <p class="admin-title-desc">Selamat datang kembali, <%= adminUser %>! Kelola portofolio Anda di sini.</p>
+            </div>
+            <div>
+                <a href="/" target="_blank" class="btn-primary" style="background: rgba(255,255,255,0.05); color: var(--text-primary); border: 1px solid var(--border-color); text-decoration: none;">
+                    <i class="fa-solid fa-eye"></i> Lihat Website
+                </a>
+            </div>
+        </header>
+
+        <!-- ==================== TAB: DASHBOARD ==================== -->
+        <section id="dashboard-tab" class="admin-tab-content active">
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-info">
+                        <h3><%= messages.length %></h3>
+                        <p>Pesan Hubungi Kami</p>
+                    </div>
+                    <div class="card-icon" style="color: var(--accent-pink); background: rgba(236,72,153,0.1);">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-info">
+                        <h3><%= portfolio.projects.length %></h3>
+                        <p>Proyek Selesai</p>
+                    </div>
+                    <div class="card-icon" style="color: var(--accent-cyan); background: rgba(6,182,212,0.1);">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-info">
+                        <h3><%= portfolio.experiences.length %></h3>
+                        <p>Pengalaman Kerja</p>
+                    </div>
+                    <div class="card-icon" style="color: var(--accent-purple); background: rgba(124,58,237,0.1);">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Edit Stats -->
+            <div class="content-card">
+                <h2><i class="fa-solid fa-chart-bar"></i> Sunting Statistik Counter (Stats)</h2>
+                <form id="stats-form">
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <% portfolio.stats.forEach((stat, i) => { %>
+                            <div class="form-row stat-row" style="grid-template-columns: 1fr 1fr 2fr 2fr; gap: 15px;">
+                                <div>
+                                    <label class="form-label">Angka</label>
+                                    <input type="number" step="any" class="form-control stat-number" value="<%= stat.number %>" required>
+                                </div>
+                                <div>
+                                    <label class="form-label">Suffix (Cth: +)</label>
+                                    <input type="text" class="form-control stat-suffix" value="<%= stat.suffix %>">
+                                </div>
+                                <div>
+                                    <label class="form-label">Label</label>
+                                    <input type="text" class="form-control stat-label" value="<%= stat.label %>" required>
+                                </div>
+                                <div>
+                                    <label class="form-label">Icon FontAwesome</label>
+                                    <input type="text" class="form-control stat-icon" value="<%= stat.icon %>" required>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+                    <button type="submit" class="btn-primary" style="margin-top: 25px;">
+                        <i class="fa-solid fa-floppy-disk"></i> Simpan Statistik
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== TAB: PROFILE ==================== -->
+        <section id="profile-tab" class="admin-tab-content">
+            <div class="content-card">
+                <h2><i class="fa-solid fa-user-circle"></i> Foto Profil</h2>
+                <div class="photo-upload-section">
+                    <div class="photo-preview-wrapper">
+                        <img src="<%= portfolio.profile.image || '/images/profile.png' %>" alt="Preview Profil" class="photo-preview-img">
+                    </div>
+                    <div class="photo-upload-controls">
+                        <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem;">
+                            Unggah foto profil profesional dengan format PNG atau JPG. Foto akan otomatis terpotong melingkar di situs portofolio.
+                        </p>
+                        <form id="photo-form" enctype="multipart/form-data">
+                            <input type="file" id="photo-input" name="profilePhoto" accept="image/*" style="display: none;">
+                            <button type="button" class="btn-primary" onclick="document.getElementById('photo-input').click()">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Pilih Foto Baru
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2><i class="fa-solid fa-address-card"></i> Informasi Profil</h2>
+                <form id="profile-form">
+                    <div class="form-row">
+                        <div>
+                            <label for="prof-name" class="form-label">Nama Lengkap</label>
+                            <input type="text" id="prof-name" name="name" class="form-control" value="<%= portfolio.profile.name %>" required>
+                        </div>
+                        <div>
+                            <label for="prof-initials" class="form-label">Inisial Nama (Cth: ASP)</label>
+                            <input type="text" id="prof-initials" name="initials" class="form-control" value="<%= portfolio.profile.initials %>" required>
+                        </div>
+                    </div>
+                    <div class="form-group-full">
+                        <label for="prof-title" class="form-label">Judul/Pekerjaan Utama</label>
+                        <input type="text" id="prof-title" name="title" class="form-control" value="<%= portfolio.profile.title %>" required>
+                    </div>
+                    <div class="form-group-full">
+                        <label for="prof-bio" class="form-label">Biografi Ringkas (Paragraf 1)</label>
+                        <textarea id="prof-bio" name="bio" class="form-control" required><%= portfolio.profile.bio %></textarea>
+                    </div>
+                    <div class="form-group-full">
+                        <label for="prof-bio2" class="form-label">Biografi Ringkas (Paragraf 2)</label>
+                        <textarea id="prof-bio2" name="bio2" class="form-control"><%= portfolio.profile.bio2 %></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label for="prof-email" class="form-label">Email</label>
+                            <input type="email" id="prof-email" name="email" class="form-control" value="<%= portfolio.profile.email %>" required>
+                        </div>
+                        <div>
+                            <label for="prof-phone" class="form-label">Nomor WhatsApp / Phone</label>
+                            <input type="text" id="prof-phone" name="phone" class="form-control" value="<%= portfolio.profile.phone %>" required>
+                        </div>
+                    </div>
+                    <div class="form-group-full">
+                        <label for="prof-location" class="form-label">Lokasi</label>
+                        <input type="text" id="prof-location" name="location" class="form-control" value="<%= portfolio.profile.location %>" required>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label for="prof-linkedin" class="form-label">URL LinkedIn</label>
+                            <input type="text" id="prof-linkedin" name="linkedin" class="form-control" value="<%= portfolio.profile.linkedin %>">
+                        </div>
+                        <div>
+                            <label for="prof-github" class="form-label">URL GitHub</label>
+                            <input type="text" id="prof-github" name="github" class="form-control" value="<%= portfolio.profile.github %>">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label for="prof-instagram" class="form-label">URL Instagram</label>
+                            <input type="text" id="prof-instagram" name="instagram" class="form-control" value="<%= portfolio.profile.instagram %>">
+                        </div>
+                        <div>
+                            <label for="prof-twitter" class="form-label">URL Twitter / X</label>
+                            <input type="text" id="prof-twitter" name="twitter" class="form-control" value="<%= portfolio.profile.twitter %>">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="margin-top: 15px;">
+                        <i class="fa-solid fa-floppy-disk"></i> Simpan Profil
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== TAB: SKILLS ==================== -->
+        <section id="skills-tab" class="admin-tab-content">
+            <div class="content-card">
+                <h2><i class="fa-solid fa-gears"></i> Kelola Keahlian (Skills)</h2>
+                <form id="skills-form">
+                    <% ['Frontend', 'Backend', 'Tools'].forEach(cat => { %>
+                        <div style="margin-bottom: 40px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(124,58,237,0.1); padding-bottom: 8px; margin-bottom: 15px;">
+                                <h3 style="font-size: 1.1rem; color: var(--accent-purple); font-weight: 600;"><%= cat %> Skills</h3>
+                                <button type="button" class="btn-primary" style="padding: 5px 12px; font-size: 0.8rem;" onclick="addSkillRow('<%= cat %>')">
+                                    <i class="fa-solid fa-plus"></i> Tambah
+                                </button>
+                            </div>
+                            <div id="skills-<%= cat %>-container" style="display: flex; flex-direction: column; gap: 10px;">
+                                <% if (portfolio.skills[cat]) { %>
+                                    <% portfolio.skills[cat].forEach(s => { %>
+                                        <div class="form-row skill-row-<%= cat %>">
+                                            <div style="grid-column: span 1;">
+                                                <input type="text" class="form-control skill-name" value="<%= s.name %>" placeholder="Nama Skill" required>
+                                            </div>
+                                            <div style="display: flex; gap: 10px;">
+                                                <input type="number" class="form-control skill-percent" value="<%= s.percent %>" placeholder="%" min="0" max="100" required style="width: 80px;">
+                                                <input type="text" class="form-control skill-icon" value="<%= s.icon %>" placeholder="Icon FontAwesome" required>
+                                                <button type="button" class="btn-icon btn-delete" onclick="this.parentElement.parentElement.remove()">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    <% }) %>
+                                <% } %>
+                            </div>
+                        </div>
+                    <% }) %>
+                    <button type="submit" class="btn-primary">
+                        <i class="fa-solid fa-floppy-disk"></i> Simpan Seluruh Keahlian
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== TAB: EXPERIENCE ==================== -->
+        <section id="experience-tab" class="admin-tab-content">
+            <div class="content-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h2><i class="fa-solid fa-briefcase"></i> Pengalaman Kerja</h2>
+                    <button type="button" class="btn-primary" onclick="addExperienceClick()">
+                        <i class="fa-solid fa-plus"></i> Tambah Baru
+                    </button>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Jabatan / Posisi</th>
+                                <th>Perusahaan</th>
+                                <th>Periode</th>
+                                <th>Highlights</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% portfolio.experiences.forEach((exp, i) => { %>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--text-primary);"><%= exp.title %></td>
+                                    <td><%= exp.company %></td>
+                                    <td><%= exp.period %></td>
+                                    <td>
+                                        <span class="badge-tag" style="background: rgba(6,182,212,0.15); color: var(--accent-cyan);">
+                                            <%= exp.highlights ? exp.highlights.length : 0 %> poin
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn-icon btn-edit" onclick="editExperience('<%= i %>', '<%= encodeURIComponent(JSON.stringify(exp)) %>')">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </button>
+                                            <button class="btn-icon btn-delete" onclick="deleteExperience('<%= i %>')">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB: PROJECTS ==================== -->
+        <section id="projects-tab" class="admin-tab-content">
+            <div class="content-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h2><i class="fa-solid fa-laptop-code"></i> Daftar Proyek Portofolio</h2>
+                    <button type="button" class="btn-primary" onclick="addProjectClick()">
+                        <i class="fa-solid fa-plus"></i> Tambah Proyek
+                    </button>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Proyek</th>
+                                <th>Kategori</th>
+                                <th>Tags / Stack</th>
+                                <th>Tautan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% portfolio.projects.forEach((proj, i) => { %>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--text-primary);"><%= proj.title %></td>
+                                    <td>
+                                        <span class="badge-tag" style="background: rgba(6,182,212,0.15); color: var(--accent-cyan);"><%= proj.category %></span>
+                                    </td>
+                                    <td>
+                                        <% if (proj.tags) { %>
+                                            <% proj.tags.forEach(tag => { %>
+                                                <span class="badge-tag"><%= tag %></span>
+                                            <% }) %>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (proj.link && proj.link !== '#') { %>
+                                            <a href="<%= proj.link %>" target="_blank" style="color: var(--accent-cyan);">Demo</a>
+                                        <% } else { %>
+                                            -
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn-icon btn-edit" onclick="editProject('<%= i %>', '<%= encodeURIComponent(JSON.stringify(proj)) %>')">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </button>
+                                            <button class="btn-icon btn-delete" onclick="deleteProject('<%= i %>')">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB: EDUCATION ==================== -->
+        <section id="education-tab" class="admin-tab-content">
+            <div class="content-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h2><i class="fa-solid fa-graduation-cap"></i> Riwayat Pendidikan</h2>
+                    <button type="button" class="btn-primary" onclick="addEducationClick()">
+                        <i class="fa-solid fa-plus"></i> Tambah Riwayat
+                    </button>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Gelar / Kualifikasi</th>
+                                <th>Sekolah / Instansi</th>
+                                <th>Periode</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% portfolio.education.forEach((edu, i) => { %>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--text-primary);"><%= edu.degree %></td>
+                                    <td><%= edu.school %></td>
+                                    <td><%= edu.period %></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn-icon btn-edit" onclick="editEducation('<%= i %>', '<%= encodeURIComponent(JSON.stringify(edu)) %>')">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </button>
+                                            <button class="btn-icon btn-delete" onclick="deleteEducation('<%= i %>')">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB: ORGANIZATION ==================== -->
+        <section id="organization-tab" class="admin-tab-content">
+            <div class="content-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h2><i class="fa-solid fa-users"></i> Pengalaman Organisasi & Kepanitiaan</h2>
+                    <button type="button" class="btn-primary" onclick="addOrganizationClick()">
+                        <i class="fa-solid fa-plus"></i> Tambah Riwayat
+                    </button>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Posisi / Peran</th>
+                                <th>Kegiatan / Organisasi</th>
+                                <th>Periode</th>
+                                <th>Highlights</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% portfolio.organizations.forEach((org, i) => { %>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--text-primary);"><%= org.title %></td>
+                                    <td><%= org.company %></td>
+                                    <td><%= org.period %></td>
+                                    <td>
+                                        <span class="badge-tag" style="background: rgba(6,182,212,0.15); color: var(--accent-cyan);">
+                                            <%= org.highlights ? org.highlights.length : 0 %> poin
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn-icon btn-edit" onclick="editOrganization('<%= i %>', '<%= encodeURIComponent(JSON.stringify(org)) %>')">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </button>
+                                            <button class="btn-icon btn-delete" onclick="deleteOrganization('<%= i %>')">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB: MESSAGES ==================== -->
+        <section id="messages-tab" class="admin-tab-content">
+            <div class="content-card">
+                <h2><i class="fa-solid fa-envelope"></i> Pesan Kontak Masuk</h2>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Pengirim</th>
+                                <th>Subjek & Pesan</th>
+                                <th>Tanggal Masuk</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (messages && messages.length > 0) { %>
+                                <% messages.forEach(msg => { %>
+                                    <tr id="msg-row-<%= msg.id %>">
+                                        <td>
+                                            <div style="font-weight: 600; color: var(--text-primary);"><%= msg.name %></div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);"><%= msg.email %></div>
+                                        </td>
+                                        <td>
+                                            <div style="font-weight: 500; color: var(--text-primary); margin-bottom: 5px;"><%= msg.subject %></div>
+                                            <div style="font-size: 0.85rem; line-height: 1.4; max-width: 450px;"><%= msg.message %></div>
+                                        </td>
+                                        <td>
+                                            <span style="font-size: 0.8rem;"><%= new Date(msg.timestamp).toLocaleString('id-ID') %></span>
+                                        </td>
+                                        <td>
+                                            <button class="btn-icon btn-delete" onclick="deleteMessage('<%= msg.id %>')">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="4" style="text-align: center; padding: 30px; color: var(--text-muted);">
+                                        Belum ada pesan masuk dari formulir kontak.
+                                    </td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== EXPERIENCE MODAL ==================== -->
+    <div id="experience-modal" class="admin-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="exp-modal-title">Tambah Pengalaman Kerja</h3>
+                <button type="button" class="modal-close" onclick="closeModal('experience-modal')">&times;</button>
+            </div>
+            <form id="experience-form">
+                <input type="hidden" id="exp-action" value="create">
+                <input type="hidden" id="exp-index" value="">
+                
+                <div class="form-row">
+                    <div>
+                        <label for="exp-title" class="form-label">Nama Jabatan / Posisi</label>
+                        <input type="text" id="exp-title" class="form-control" required placeholder="Cth: IT Support">
+                    </div>
+                    <div>
+                        <label for="exp-company" class="form-label">Nama Perusahaan / Instansi</label>
+                        <input type="text" id="exp-company" class="form-control" required placeholder="Cth: PT. Maju Jaya">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label for="exp-period" class="form-label">Periode Kerja</label>
+                        <input type="text" id="exp-period" class="form-control" required placeholder="Cth: Jan 2023 - Present">
+                    </div>
+                    <div>
+                        <label for="exp-icon" class="form-label">Icon FontAwesome</label>
+                        <input type="text" id="exp-icon" class="form-control" placeholder="Cth: fa-solid fa-briefcase">
+                    </div>
+                </div>
+                <div class="form-group-full">
+                    <label for="exp-desc" class="form-label">Deskripsi Singkat Peran</label>
+                    <textarea id="exp-desc" class="form-control" placeholder="Deskripsi umum posisi Anda..."></textarea>
+                </div>
+                <div class="form-group-full">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <label class="form-label" style="margin-bottom: 0;">Poin Sorotan Utama (Highlights)</label>
+                        <button type="button" class="btn-primary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="addHighlightInput('exp-highlights-container')">
+                            <i class="fa-solid fa-plus"></i> Tambah Poin
+                        </button>
+                    </div>
+                    <div id="exp-highlights-container" class="highlights-container">
+                        <!-- Dynamic inputs injected here -->
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeModal('experience-modal')">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== PROJECT MODAL ==================== -->
+    <div id="project-modal" class="admin-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="proj-modal-title">Tambah Proyek</h3>
+                <button type="button" class="modal-close" onclick="closeModal('project-modal')">&times;</button>
+            </div>
+            <form id="project-form">
+                <input type="hidden" id="proj-action" value="create">
+                <input type="hidden" id="proj-index" value="">
+                
+                <div class="form-row">
+                    <div>
+                        <label for="proj-title" class="form-label">Nama Proyek</label>
+                        <input type="text" id="proj-title" class="form-control" required placeholder="Cth: Hospital Management Web">
+                    </div>
+                    <div>
+                        <label for="proj-category" class="form-label">Kategori</label>
+                        <select id="proj-category" class="form-control">
+                            <option value="web">Web Development</option>
+                            <option value="mobile">Mobile App</option>
+                            <option value="design">Design UI/UX</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group-full">
+                    <label for="proj-desc" class="form-label">Deskripsi Proyek</label>
+                    <textarea id="proj-desc" class="form-control" required placeholder="Jelaskan mengenai proyek ini..."></textarea>
+                </div>
+                <div class="form-group-full">
+                    <label for="proj-tags" class="form-label">Tags / Teknologi (Pisahkan dengan koma)</label>
+                    <input type="text" id="proj-tags" class="form-control" placeholder="Cth: PHP, MySQL, CSS3, Bootstrap">
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label for="proj-color" class="form-label">Background Gradient CSS</label>
+                        <input type="text" id="proj-color" class="form-control" placeholder="Cth: linear-gradient(135deg, #7c3aed, #3b82f6)">
+                    </div>
+                    <div>
+                        <label for="proj-icon" class="form-label">Icon FontAwesome</label>
+                        <input type="text" id="proj-icon" class="form-control" placeholder="Cth: fa-solid fa-code">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label for="proj-link" class="form-label">Tautan Demo Live (Link)</label>
+                        <input type="text" id="proj-link" class="form-control" value="#">
+                    </div>
+                    <div>
+                        <label for="proj-source" class="form-label">Tautan Source Code (GitHub)</label>
+                        <input type="text" id="proj-source" class="form-control" value="#">
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeModal('project-modal')">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan Proyek</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== EDUCATION MODAL ==================== -->
+    <div id="education-modal" class="admin-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="edu-modal-title">Tambah Riwayat Pendidikan</h3>
+                <button type="button" class="modal-close" onclick="closeModal('education-modal')">&times;</button>
+            </div>
+            <form id="education-form">
+                <input type="hidden" id="edu-action" value="create">
+                <input type="hidden" id="edu-index" value="">
+                
+                <div class="form-group-full">
+                    <label for="edu-degree" class="form-label">Gelar / Kualifikasi</label>
+                    <input type="text" id="edu-degree" class="form-control" required placeholder="Cth: Bachelor of Information System">
+                </div>
+                <div class="form-group-full">
+                    <label for="edu-school" class="form-label">Nama Sekolah / Universitas</label>
+                    <input type="text" id="edu-school" class="form-control" required placeholder="Cth: Universitas Gunadarma">
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label for="edu-period" class="form-label">Periode</label>
+                        <input type="text" id="edu-period" class="form-control" required placeholder="Cth: Sep 2021 - Present">
+                    </div>
+                    <div>
+                        <label for="edu-icon" class="form-label">Icon FontAwesome</label>
+                        <input type="text" id="edu-icon" class="form-control" placeholder="Cth: fa-solid fa-graduation-cap">
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeModal('education-modal')">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ORGANIZATION MODAL ==================== -->
+    <div id="organization-modal" class="admin-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="org-modal-title">Tambah Riwayat Organisasi</h3>
+                <button type="button" class="modal-close" onclick="closeModal('organization-modal')">&times;</button>
+            </div>
+            <form id="organization-form">
+                <input type="hidden" id="org-action" value="create">
+                <input type="hidden" id="org-index" value="">
+                
+                <div class="form-row">
+                    <div>
+                        <label for="org-title" class="form-label">Posisi / Jabatan</label>
+                        <input type="text" id="org-title" class="form-control" required placeholder="Cth: Ketua Pelaksana">
+                    </div>
+                    <div>
+                        <label for="org-company" class="form-label">Nama Organisasi / Kegiatan</label>
+                        <input type="text" id="org-company" class="form-control" required placeholder="Cth: BEM FIKTI">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label for="org-period" class="form-label">Periode</label>
+                        <input type="text" id="org-period" class="form-control" required placeholder="Cth: Jan 2023 - Jul 2023">
+                    </div>
+                    <div>
+                        <label for="org-icon" class="form-label">Icon FontAwesome</label>
+                        <input type="text" id="org-icon" class="form-control" placeholder="Cth: fa-solid fa-users">
+                    </div>
+                </div>
+                <div class="form-group-full">
+                    <label for="org-desc" class="form-label">Deskripsi Singkat</label>
+                    <textarea id="org-desc" class="form-control" placeholder="Jelaskan peran singkat Anda dalam organisasi ini..."></textarea>
+                </div>
+                <div class="form-group-full">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <label class="form-label" style="margin-bottom: 0;">Poin Sorotan (Highlights)</label>
+                        <button type="button" class="btn-primary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="addHighlightInput('org-highlights-container')">
+                            <i class="fa-solid fa-plus"></i> Tambah Poin
+                        </button>
+                    </div>
+                    <div id="org-highlights-container" class="highlights-container">
+                        <!-- Dynamic inputs injected here -->
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeModal('organization-modal')">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Admin JS -->
+    <script src="/js/admin.js"></script>
+
+</body>
+</html>
