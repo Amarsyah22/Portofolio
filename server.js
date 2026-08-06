@@ -3,7 +3,6 @@ const path = require('path');
 const fs = require('fs');
 const session = require('express-session');
 const multer = require('multer');
-const pdfParse = require('pdf-parse');
 const compression = require('compression');
 
 const app = express();
@@ -570,23 +569,23 @@ app.post('/admin/api/certificates/parse-pdf', requireAuth, (req, res) => {
     try {
       const { PDFParse } = require('pdf-parse');
       const Tesseract = require('tesseract.js');
-      
+
       const parser = new PDFParse({ data: req.file.buffer, isEvalSupported: false });
       const textRes = await parser.getText({ partial: [1] });
       let rawText = textRes.text || '';
-      
+
       // If no text was extracted (e.g. image-only PDF), use OCR fallback
       if (!rawText || rawText.trim().length < 10) {
         console.log('PDF text is empty, attempting OCR on rendered screenshot...');
         const screenshotResult = await parser.getScreenshot({ scale: 1.5, partial: [1] });
         if (screenshotResult.pages.length > 0) {
-           const pngBuffer = screenshotResult.pages[0].data;
-           const { data: { text } } = await Tesseract.recognize(Buffer.from(pngBuffer), 'eng+ind');
-           rawText = text || '';
-           console.log('OCR Result extracted successfully.');
+          const pngBuffer = screenshotResult.pages[0].data;
+          const { data: { text } } = await Tesseract.recognize(Buffer.from(pngBuffer), 'eng+ind');
+          rawText = text || '';
+          console.log('OCR Result extracted successfully.');
         }
       }
-      
+
       await parser.destroy();
 
       // --- Smart PDF parsing to extract certificate fields ---
@@ -698,7 +697,7 @@ app.post('/admin/api/certificates/parse-pdf', requireAuth, (req, res) => {
       }
 
       const isTextEmpty = !rawText || rawText.trim().length < 10;
-      
+
       res.json({
         success: true,
         extracted: {
