@@ -18,15 +18,15 @@ const uploadDir = path.join(publicDir, 'images');
 const uploadsDir = path.join(publicDir, 'uploads');
 
 // Ensure directories and files exist
-if (!fs.existsSync(dataDir)) {
-  fs.mkdirSync(dataDir, { recursive: true });
-}
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
-}
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
-}
+//if (!fs.existsSync(dataDir)) {
+//  fs.mkdirSync(dataDir, { recursive: true });
+//}
+//if (!fs.existsSync(uploadDir)) {
+//  fs.mkdirSync(uploadDir, { recursive: true });
+//}
+//if (!fs.existsSync(uploadsDir)) {
+//  fs.mkdirSync(uploadsDir, { recursive: true });
+//}
 
 // Multer storage configuration for profile picture upload
 const storage = multer.diskStorage({
