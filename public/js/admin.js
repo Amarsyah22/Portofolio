@@ -121,6 +121,41 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ----------------------------------------
+    // Handle CV PDF Upload
+    // ----------------------------------------
+    const cvInput = document.getElementById('cv-input');
+    const cvUploadForm = document.getElementById('cv-upload-form');
+    const cvStatus = document.getElementById('cv-status');
+    const chooseCvBtn = document.getElementById('choose-cv-btn');
+
+    if (cvInput && cvUploadForm) {
+        cvInput.addEventListener('change', async () => {
+            if (cvInput.files.length === 0) return;
+            
+            const formData = new FormData(cvUploadForm);
+            try {
+                const response = await fetch('/admin/api/profile/cv', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (result.success) {
+                    if (cvStatus) cvStatus.textContent = 'Tersedia';
+                    if (chooseCvBtn) {
+                        chooseCvBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Ganti CV';
+                    }
+                    showToast('CV PDF berhasil diunggah!');
+                } else {
+                    showToast(result.error || 'Gagal mengunggah CV.', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Kesalahan koneksi saat upload CV.', 'error');
+            }
+        });
+    }
+
+    // ----------------------------------------
     // Handle Stats Form Submit
     // ----------------------------------------
     const statsForm = document.getElementById('stats-form');
@@ -198,6 +233,77 @@ document.addEventListener('DOMContentLoaded', () => {
         container.appendChild(wrapper);
     };
 
+    window.addGalleryInput = function(containerId, imageData = null) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'gallery-input-item';
+        wrapper.style.cssText = 'background: rgba(0,0,0,0.02); padding: 10px; border-radius: 8px; border: 1px dashed var(--admin-border); margin-bottom: 10px;';
+        
+        const imgUrl = imageData ? imageData.image : '';
+        const caption = imageData ? imageData.caption : '';
+        const fileInputId = 'gal-img-' + Date.now() + Math.floor(Math.random() * 1000);
+
+        wrapper.innerHTML = `
+            <div style="display:flex; gap:10px; align-items:flex-start; margin-bottom:8px;">
+                <div style="flex:1;">
+                    <label class="form-label" style="font-size:0.75rem;">URL Gambar / Path</label>
+                    <input type="text" class="form-control gallery-image-url" value="${imgUrl}" placeholder="/images/gallery-1.jpg" required>
+                </div>
+                <div>
+                    <label class="form-label" style="font-size:0.75rem;">Upload (Opsional)</label>
+                    <input type="file" id="${fileInputId}" accept="image/*" style="display:none;" onchange="uploadGalleryImage(this)">
+                    <button type="button" class="btn-primary" style="padding:8px 12px; font-size:0.75rem; margin-top:0;" onclick="document.getElementById('${fileInputId}').click()">
+                        <i class="fa-solid fa-upload"></i>
+                    </button>
+                </div>
+                <button type="button" class="btn-icon btn-delete" style="margin-top:22px;" onclick="this.parentElement.parentElement.remove()">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
+            <div style="width:100%;">
+                <label class="form-label" style="font-size:0.75rem;">Caption Gambar</label>
+                <input type="text" class="form-control gallery-caption" value="${caption.replace(/"/g, '&quot;')}" placeholder="Caption (contoh: Tim sedang rapat)">
+            </div>
+            <div class="upload-status" style="font-size:0.75rem; color:var(--text-muted); margin-top:5px; display:none;">Mengunggah...</div>
+        `;
+        container.appendChild(wrapper);
+    };
+
+    window.uploadGalleryImage = async function(fileInput) {
+        if (!fileInput.files || fileInput.files.length === 0) return;
+        const wrapper = fileInput.closest('.gallery-input-item');
+        const urlInput = wrapper.querySelector('.gallery-image-url');
+        const statusDiv = wrapper.querySelector('.upload-status');
+        
+        const formData = new FormData();
+        formData.append('galleryImage', fileInput.files[0]);
+        
+        statusDiv.style.display = 'block';
+        statusDiv.textContent = 'Mengunggah...';
+        
+        try {
+            const response = await fetch('/admin/api/experiences/gallery/upload', {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+            if (result.success) {
+                urlInput.value = result.imagePath;
+                statusDiv.innerHTML = '<span style="color:var(--emerald);"><i class="fa-solid fa-check"></i> Terunggah!</span>';
+                showToast('Gambar galeri berhasil diunggah!');
+            } else {
+                statusDiv.innerHTML = '<span style="color:#ef4444;">Gagal mengunggah.</span>';
+                showToast(result.error || 'Gagal mengunggah gambar.', 'error');
+            }
+        } catch (err) {
+            console.error(err);
+            statusDiv.innerHTML = '<span style="color:#ef4444;">Kesalahan koneksi.</span>';
+            showToast('Kesalahan koneksi saat mengunggah gambar.', 'error');
+        }
+    };
+
     // ----------------------------------------
     // Experiences Admin (CRUD)
     // ----------------------------------------
@@ -213,13 +319,24 @@ document.addEventListener('DOMContentLoaded', () => {
             const highlightFields = expForm.querySelectorAll('.highlight-input');
             const highlights = Array.from(highlightFields).map(f => f.value.trim()).filter(Boolean);
 
+            // Fetch gallery list
+            const galleryWrappers = expForm.querySelectorAll('.gallery-input-item');
+            const gallery = Array.from(galleryWrappers).map(w => {
+                const img = w.querySelector('.gallery-image-url').value.trim();
+                const cap = w.querySelector('.gallery-caption').value.trim();
+                if (img) return { image: img, caption: cap };
+                return null;
+            }).filter(Boolean);
+
             const expData = {
                 title: document.getElementById('exp-title').value,
                 company: document.getElementById('exp-company').value,
                 period: document.getElementById('exp-period').value,
+                location: document.getElementById('exp-location').value,
                 icon: document.getElementById('exp-icon').value,
                 description: document.getElementById('exp-desc').value,
-                highlights
+                highlights,
+                gallery
             };
 
             try {
@@ -253,8 +370,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('exp-title').value = data.title;
         document.getElementById('exp-company').value = data.company;
         document.getElementById('exp-period').value = data.period;
-        document.getElementById('exp-icon').value = data.icon;
-        document.getElementById('exp-desc').value = data.description;
+        document.getElementById('exp-location').value = data.location || '';
+        document.getElementById('exp-icon').value = data.icon || '';
+        document.getElementById('exp-desc').value = data.description || '';
         
         const container = document.getElementById('exp-highlights-container');
         container.innerHTML = '';
@@ -262,17 +380,28 @@ document.addEventListener('DOMContentLoaded', () => {
             data.highlights.forEach(h => addHighlightInput('exp-highlights-container', h));
         }
         
+        const galleryContainer = document.getElementById('exp-gallery-container');
+        galleryContainer.innerHTML = '';
+        if (data.gallery && data.gallery.length > 0) {
+            data.gallery.forEach(img => addGalleryInput('exp-gallery-container', img));
+        }
+        
         openModal('experience-modal');
     };
 
     window.addExperienceClick = function() {
+        if (expForm) expForm.reset();
         document.getElementById('exp-modal-title').textContent = 'Tambah Pengalaman Kerja';
         document.getElementById('exp-action').value = 'create';
         document.getElementById('exp-index').value = '';
+        document.getElementById('exp-location').value = '';
         
         const container = document.getElementById('exp-highlights-container');
         container.innerHTML = '';
         addHighlightInput('exp-highlights-container', ''); // add one default empty input
+        
+        const galleryContainer = document.getElementById('exp-gallery-container');
+        galleryContainer.innerHTML = '';
         
         openModal('experience-modal');
     };
@@ -302,6 +431,43 @@ document.addEventListener('DOMContentLoaded', () => {
     // ----------------------------------------
     // Projects Admin (CRUD)
     // ----------------------------------------
+    const projImageFileInput = document.getElementById('proj-image-file');
+    const projImageNameSpan = document.getElementById('proj-image-name');
+    const projImagePathInput = document.getElementById('proj-image');
+
+    if (projImageFileInput) {
+        projImageFileInput.addEventListener('change', async () => {
+            if (projImageFileInput.files.length === 0) return;
+            
+            const formData = new FormData();
+            formData.append('projImageFile', projImageFileInput.files[0]);
+            
+            if (projImageNameSpan) projImageNameSpan.textContent = 'Mengunggah...';
+            
+            try {
+                const response = await fetch('/admin/api/projects/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (result.success) {
+                    if (projImagePathInput) projImagePathInput.value = result.imagePath;
+                    if (projImageNameSpan) {
+                        projImageNameSpan.innerHTML = '<span style="color:var(--emerald); font-weight:600;"><i class="fa-solid fa-check"></i> Terunggah</span>';
+                    }
+                    showToast('Gambar proyek berhasil diunggah!');
+                } else {
+                    if (projImageNameSpan) projImageNameSpan.textContent = 'Gagal mengunggah';
+                    showToast(result.error || 'Gagal mengunggah gambar proyek.', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                if (projImageNameSpan) projImageNameSpan.textContent = 'Kesalahan koneksi';
+                showToast('Kesalahan koneksi saat mengunggah gambar.', 'error');
+            }
+        });
+    }
+
     const projForm = document.getElementById('project-form');
     if (projForm) {
         projForm.addEventListener('submit', async (e) => {
@@ -319,6 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 description: document.getElementById('proj-desc').value,
                 category: document.getElementById('proj-category').value,
                 tags,
+                image: document.getElementById('proj-image').value,
                 color: document.getElementById('proj-color').value,
                 icon: document.getElementById('proj-icon').value,
                 link: document.getElementById('proj-link').value,
@@ -357,6 +524,8 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('proj-desc').value = data.description;
         document.getElementById('proj-category').value = data.category;
         document.getElementById('proj-tags').value = data.tags ? data.tags.join(', ') : '';
+        document.getElementById('proj-image').value = data.image || '';
+        if (projImageNameSpan) projImageNameSpan.textContent = data.image ? 'Ada gambar tersimpan' : 'Belum ada gambar yang dipilih';
         document.getElementById('proj-color').value = data.color || 'linear-gradient(135deg, #7c3aed, #3b82f6)';
         document.getElementById('proj-icon').value = data.icon || 'fa-solid fa-code';
         document.getElementById('proj-link').value = data.link || '#';
@@ -366,9 +535,12 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.addProjectClick = function() {
+        if (projForm) projForm.reset();
         document.getElementById('proj-modal-title').textContent = 'Tambah Proyek Baru';
         document.getElementById('proj-action').value = 'create';
         document.getElementById('proj-index').value = '';
+        document.getElementById('proj-image').value = '';
+        if (projImageNameSpan) projImageNameSpan.textContent = 'Belum ada gambar yang dipilih';
         
         openModal('project-modal');
     };
@@ -663,10 +835,197 @@ document.addEventListener('DOMContentLoaded', () => {
                 const msgBadge = document.getElementById('msg-badge-count');
                 if (msgBadge) {
                     const current = parseInt(msgBadge.textContent) || 0;
-                    if (current > 0) msgBadge.textContent = current - 1;
+                    if (current > 1) {
+                        msgBadge.textContent = current - 1;
+                    } else {
+                        msgBadge.remove();
+                    }
                 }
             } else {
                 showToast(result.error || 'Gagal menghapus pesan.', 'error');
+            }
+        } catch (err) {
+            console.error(err);
+            showToast('Kesalahan koneksi.', 'error');
+        }
+    };
+
+    // ----------------------------------------
+    // Certifications Admin CRUD
+    // ----------------------------------------
+    const certForm = document.getElementById('certification-form');
+    const certImageFileInput = document.getElementById('cert-image-file');
+    const certUploadStatusSpan = document.getElementById('cert-upload-status');
+    const certImagePathInput = document.getElementById('cert-image-path');
+
+    const certPdfAutofillInput = document.getElementById('cert-pdf-autofill-input');
+    const certPdfAutofillStatus = document.getElementById('cert-pdf-autofill-status');
+    const certPdfAutofillBtn = document.getElementById('cert-pdf-autofill-btn');
+
+    if (certPdfAutofillInput) {
+        certPdfAutofillInput.addEventListener('change', async () => {
+            if (certPdfAutofillInput.files.length === 0) return;
+            
+            const formData = new FormData();
+            formData.append('pdfFile', certPdfAutofillInput.files[0]);
+            
+            if (certPdfAutofillStatus) certPdfAutofillStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses PDF...';
+            if (certPdfAutofillBtn) certPdfAutofillBtn.disabled = true;
+            
+            try {
+                const response = await fetch('/admin/api/certificates/parse-pdf', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                
+                if (result.success && result.extracted) {
+                    if (result.extracted.title) document.getElementById('cert-title-input').value = result.extracted.title;
+                    if (result.extracted.issuer) document.getElementById('cert-issuer-input').value = result.extracted.issuer;
+                    if (result.extracted.period) document.getElementById('cert-period-input').value = result.extracted.period;
+                    if (result.extracted.description) document.getElementById('cert-desc-input').value = result.extracted.description;
+                    
+                    if (result.warning) {
+                        if (certPdfAutofillStatus) certPdfAutofillStatus.innerHTML = `<span style="color:#F59E0B;"><i class="fa-solid fa-circle-exclamation"></i> ${result.warning}</span>`;
+                        showToast(result.warning, 'warning');
+                    } else {
+                        if (certPdfAutofillStatus) certPdfAutofillStatus.innerHTML = '<span style="color:var(--emerald);"><i class="fa-solid fa-check"></i> Data berhasil diekstrak!</span>';
+                        showToast('Data berhasil diekstrak dari PDF!');
+                    }
+                } else {
+                    const errMsg = result.error || 'Gagal mengekstrak data dari PDF.';
+                    if (certPdfAutofillStatus) certPdfAutofillStatus.innerHTML = `<span style="color:#F87171;"><i class="fa-solid fa-triangle-exclamation"></i> ${errMsg}</span>`;
+                    showToast(errMsg, 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                if (certPdfAutofillStatus) certPdfAutofillStatus.innerHTML = '<span style="color:#F87171;"><i class="fa-solid fa-triangle-exclamation"></i> Kesalahan koneksi</span>';
+                showToast('Kesalahan koneksi saat memproses PDF.', 'error');
+            } finally {
+                if (certPdfAutofillBtn) certPdfAutofillBtn.disabled = false;
+                certPdfAutofillInput.value = ''; // Reset input
+            }
+        });
+    }
+
+    if (certImageFileInput) {
+        certImageFileInput.addEventListener('change', async () => {
+            if (certImageFileInput.files.length === 0) return;
+            
+            const formData = new FormData();
+            formData.append('certImageFile', certImageFileInput.files[0]);
+            
+            if (certUploadStatusSpan) certUploadStatusSpan.textContent = 'Mengunggah...';
+            
+            try {
+                const response = await fetch('/admin/api/certificates/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (result.success) {
+                    if (certImagePathInput) certImagePathInput.value = result.imagePath;
+                    if (certUploadStatusSpan) {
+                        certUploadStatusSpan.innerHTML = '<span style="color:var(--emerald); font-weight:600;"><i class="fa-solid fa-check"></i> Terunggah</span>';
+                    }
+                    showToast('Gambar sertifikat berhasil diunggah!');
+                } else {
+                    if (certUploadStatusSpan) certUploadStatusSpan.textContent = 'Gagal mengunggah';
+                    showToast(result.error || 'Gagal mengunggah gambar.', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                if (certUploadStatusSpan) certUploadStatusSpan.textContent = 'Kesalahan koneksi';
+                showToast('Kesalahan koneksi saat mengunggah gambar.', 'error');
+            }
+        });
+    }
+
+    if (certForm) {
+        certForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const action = document.getElementById('cert-action').value;
+            const index = document.getElementById('cert-index').value;
+            
+            const certification = {
+                title: document.getElementById('cert-title-input').value,
+                issuer: document.getElementById('cert-issuer-input').value,
+                period: document.getElementById('cert-period-input').value,
+                image: certImagePathInput.value || '',
+                description: document.getElementById('cert-desc-input').value
+            };
+
+            try {
+                const response = await fetch('/admin/api/certifications', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action, index, certification })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    showToast(action === 'create' ? 'Sertifikat berhasil ditambahkan!' : 'Sertifikat berhasil diperbarui!');
+                    location.reload();
+                } else {
+                    showToast(result.error || 'Gagal memproses sertifikat.', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Kesalahan koneksi.', 'error');
+            }
+        });
+    }
+
+    window.addCertificationClick = function() {
+        if (certForm) certForm.reset();
+        document.getElementById('cert-action').value = 'create';
+        document.getElementById('cert-index').value = '';
+        if (certImagePathInput) certImagePathInput.value = '';
+        if (certUploadStatusSpan) certUploadStatusSpan.textContent = 'Belum ada berkas';
+        document.getElementById('cert-modal-title').textContent = 'Tambah Sertifikat';
+        openModal('certification-modal');
+    };
+
+    window.editCertification = function(index, certEncoded) {
+        const cert = JSON.parse(decodeURIComponent(certEncoded));
+        
+        if (certForm) certForm.reset();
+        document.getElementById('cert-action').value = 'update';
+        document.getElementById('cert-index').value = index;
+        
+        document.getElementById('cert-title-input').value = cert.title || '';
+        document.getElementById('cert-issuer-input').value = cert.issuer || '';
+        document.getElementById('cert-period-input').value = cert.period || '';
+        if (certImagePathInput) certImagePathInput.value = cert.image || '';
+        document.getElementById('cert-desc-input').value = cert.description || '';
+        
+        if (certUploadStatusSpan) {
+            if (cert.image) {
+                certUploadStatusSpan.innerHTML = '<span style="color:var(--emerald); font-weight:600;"><i class="fa-solid fa-check"></i> Sudah ada</span>';
+            } else {
+                certUploadStatusSpan.textContent = 'Belum ada berkas';
+            }
+        }
+        
+        document.getElementById('cert-modal-title').textContent = 'Sunting Sertifikat';
+        openModal('certification-modal');
+    };
+
+    window.deleteCertification = async function(index) {
+        if (!confirm('Apakah Anda yakin ingin menghapus sertifikat ini?')) return;
+
+        try {
+            const response = await fetch('/admin/api/certifications', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'delete', index })
+            });
+            const result = await response.json();
+            if (result.success) {
+                showToast('Sertifikat berhasil dihapus!');
+                location.reload();
+            } else {
+                showToast(result.error || 'Gagal menghapus.', 'error');
             }
         } catch (err) {
             console.error(err);

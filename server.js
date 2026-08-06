@@ -3,6 +3,8 @@ const path = require('path');
 const fs = require('fs');
 const session = require('express-session');
 const multer = require('multer');
+const pdfParse = require('pdf-parse');
+const compression = require('compression');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,6 +16,7 @@ const adminFile = path.join(dataDir, 'admin.json');
 const messagesFile = path.join(dataDir, 'messages.json');
 const publicDir = path.join(__dirname, 'public');
 const uploadDir = path.join(publicDir, 'images');
+const uploadsDir = path.join(publicDir, 'uploads');
 
 // Ensure directories and files exist
 if (!fs.existsSync(dataDir)) {
@@ -21,6 +24,9 @@ if (!fs.existsSync(dataDir)) {
 }
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
+}
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
 }
 
 // Multer storage configuration for profile picture upload
@@ -34,14 +40,122 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
+// Multer storage configuration for CV upload
+const cvStorage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, uploadsDir);
+  },
+  filename: (req, file, cb) => {
+    cb(null, 'cv.pdf'); // Overwrite CV PDF
+  }
+});
+const uploadCV = multer({
+  storage: cvStorage,
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype === 'application/pdf') {
+      cb(null, true);
+    } else {
+      cb(new Error('Hanya berkas PDF yang diperbolehkan!'));
+    }
+  }
+});
+
+// Setup Certificates Directory
+const certsDir = path.join(publicDir, 'uploads', 'certificates');
+if (!fs.existsSync(certsDir)) {
+  fs.mkdirSync(certsDir, { recursive: true });
+}
+
+// Multer storage configuration for Certificate images (images only - for display)
+const certStorage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, certsDir);
+  },
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname);
+    cb(null, 'cert_' + Date.now() + ext);
+  }
+});
+const uploadCert = multer({
+  storage: certStorage,
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype.startsWith('image/') || file.mimetype.includes('pdf') || file.originalname.toLowerCase().endsWith('.pdf') || file.mimetype === 'application/octet-stream') {
+      cb(null, true);
+    } else {
+      cb(new Error('Hanya berkas gambar (JPG/PNG/WEBP) atau PDF yang diperbolehkan!'));
+    }
+  }
+});
+
+// Setup Projects Directory
+const projDir = path.join(publicDir, 'uploads', 'projects');
+if (!fs.existsSync(projDir)) {
+  fs.mkdirSync(projDir, { recursive: true });
+}
+
+// Multer storage configuration for Project images
+const projStorage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, projDir);
+  },
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname);
+    cb(null, 'proj_' + Date.now() + ext);
+  }
+});
+const uploadProj = multer({
+  storage: projStorage,
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype.startsWith('image/')) {
+      cb(null, true);
+    } else {
+      cb(new Error('Hanya berkas gambar yang diperbolehkan!'));
+    }
+  }
+});
+
+const galleryStorage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, path.join(publicDir, 'uploads'));
+  },
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname);
+    cb(null, 'gallery_' + Date.now() + ext);
+  }
+});
+const uploadGallery = multer({
+  storage: galleryStorage,
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype.startsWith('image/')) {
+      cb(null, true);
+    } else {
+      cb(new Error('Hanya berkas gambar yang diperbolehkan!'));
+    }
+  }
+});
+
+// Multer memory storage for PDF text extraction (no disk save needed)
+const uploadPdfExtract = multer({
+  storage: multer.memoryStorage(),
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype.includes('pdf') || file.originalname.toLowerCase().endsWith('.pdf') || file.mimetype === 'application/octet-stream') {
+      cb(null, true);
+    } else {
+      cb(new Error('Hanya berkas PDF yang diperbolehkan untuk ekstraksi! Mimetype Anda: ' + file.mimetype));
+    }
+  },
+  limits: { fileSize: 20 * 1024 * 1024 } // 20MB limit
+});
+
 // Set EJS as view engine
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 // Middleware
+app.use(compression()); // Enable Gzip compression
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
-app.use(express.static(publicDir));
+app.use(express.static(publicDir, { maxAge: '1d' })); // Cache static assets for 1 day
 
 // Express Session configuration
 app.use(session({
@@ -106,6 +220,9 @@ function requireAuth(req, res, next) {
   if (req.session && req.session.isAdmin) {
     next();
   } else {
+    if (req.originalUrl.includes('/api/')) {
+      return res.status(401).json({ error: 'Sesi telah berakhir, silakan login kembali.' });
+    }
     res.redirect('/admin/login');
   }
 }
@@ -234,6 +351,23 @@ app.post('/admin/api/profile/photo', requireAuth, upload.single('profilePhoto'),
   res.json({ success: true, imagePath: '/images/profile.png' });
 });
 
+// Upload CV PDF
+app.post('/admin/api/profile/cv', requireAuth, (req, res) => {
+  uploadCV.single('cvFile')(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({ error: err.message });
+    }
+    if (!req.file) {
+      return res.status(400).json({ error: 'Tidak ada berkas yang diunggah.' });
+    }
+    const portfolio = getPortfolioData();
+    portfolio.profile.cv = '/uploads/cv.pdf';
+    savePortfolioData(portfolio);
+
+    res.json({ success: true, cvPath: '/uploads/cv.pdf' });
+  });
+});
+
 // Update Stats
 app.post('/admin/api/stats', requireAuth, (req, res) => {
   const portfolio = getPortfolioData();
@@ -264,6 +398,19 @@ app.post('/admin/api/skills', requireAuth, (req, res) => {
     return res.json({ success: true });
   }
   res.status(500).json({ error: 'Gagal memperbarui keahlian.' });
+});
+
+// Upload Gallery Image
+app.post('/admin/api/experiences/gallery/upload', requireAuth, (req, res) => {
+  uploadGallery.single('galleryImage')(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({ error: err.message });
+    }
+    if (!req.file) {
+      return res.status(400).json({ error: 'Tidak ada berkas yang diunggah.' });
+    }
+    res.json({ success: true, imagePath: '/uploads/' + req.file.filename });
+  });
 });
 
 // CRUD Experiences
@@ -380,6 +527,233 @@ app.post('/admin/api/organizations', requireAuth, (req, res) => {
     return res.json({ success: true });
   }
   res.status(500).json({ error: 'Gagal memproses organisasi.' });
+});
+
+// Upload Project Image
+app.post('/admin/api/projects/upload', requireAuth, (req, res) => {
+  uploadProj.single('projImageFile')(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({ error: err.message });
+    }
+    if (!req.file) {
+      return res.status(400).json({ error: 'Tidak ada berkas gambar yang diunggah.' });
+    }
+    const relativePath = `/uploads/projects/${req.file.filename}`;
+    res.json({ success: true, imagePath: relativePath });
+  });
+});
+
+// Upload Certificate Image
+app.post('/admin/api/certificates/upload', requireAuth, (req, res) => {
+  uploadCert.single('certImageFile')(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({ error: err.message });
+    }
+    if (!req.file) {
+      return res.status(400).json({ error: 'Tidak ada berkas gambar yang diunggah.' });
+    }
+    const relativePath = `/uploads/certificates/${req.file.filename}`;
+    res.json({ success: true, imagePath: relativePath });
+  });
+});
+
+// Extract info from PDF certificate (auto-fill form fields)
+app.post('/admin/api/certificates/parse-pdf', requireAuth, (req, res) => {
+  uploadPdfExtract.single('pdfFile')(req, res, async (err) => {
+    if (err) {
+      return res.status(400).json({ error: err.message });
+    }
+    if (!req.file) {
+      return res.status(400).json({ error: 'Tidak ada berkas PDF yang diunggah.' });
+    }
+
+    try {
+      const { PDFParse } = require('pdf-parse');
+      const Tesseract = require('tesseract.js');
+      
+      const parser = new PDFParse({ data: req.file.buffer, isEvalSupported: false });
+      const textRes = await parser.getText({ partial: [1] });
+      let rawText = textRes.text || '';
+      
+      // If no text was extracted (e.g. image-only PDF), use OCR fallback
+      if (!rawText || rawText.trim().length < 10) {
+        console.log('PDF text is empty, attempting OCR on rendered screenshot...');
+        const screenshotResult = await parser.getScreenshot({ scale: 1.5, partial: [1] });
+        if (screenshotResult.pages.length > 0) {
+           const pngBuffer = screenshotResult.pages[0].data;
+           const { data: { text } } = await Tesseract.recognize(Buffer.from(pngBuffer), 'eng+ind');
+           rawText = text || '';
+           console.log('OCR Result extracted successfully.');
+        }
+      }
+      
+      await parser.destroy();
+
+      // --- Smart PDF parsing to extract certificate fields ---
+      const lines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
+      const fullText = rawText.replace(/\s+/g, ' ').trim();
+
+      // ---- Extract TITLE ----
+      // Try lines with "Certificate of", "Sertifikat", "Certification" keywords
+      let title = '';
+      const titlePatterns = [
+        /certificate of achievement/i,
+        /certificate of completion/i,
+        /certificate of participation/i,
+        /program certificate/i,
+        /sertifikat/i,
+        /certification/i,
+      ];
+      for (const line of lines) {
+        for (const pat of titlePatterns) {
+          if (pat.test(line) && line.length > 5 && line.length < 120) {
+            title = line;
+            break;
+          }
+        }
+        if (title) break;
+      }
+      // Fallback: first meaningful long line (likely the heading)
+      if (!title) {
+        for (const line of lines) {
+          if (line.length > 10 && line.length < 100 && !/^(page|www|http|number|id|date)/i.test(line)) {
+            title = line;
+            break;
+          }
+        }
+      }
+
+      // ---- Extract ISSUER ----
+      // Look for lines after "Issued by", "Dikeluarkan oleh", "from", company-like names
+      let issuer = '';
+      const issuerKeywords = ['issued by', 'dikeluarkan', 'from', 'by', 'presented by', 'awarded by', 'authorized by'];
+      for (let i = 0; i < lines.length; i++) {
+        const lower = lines[i].toLowerCase();
+        for (const kw of issuerKeywords) {
+          if (lower.includes(kw)) {
+            // Take the rest of the current line or the next line
+            const rest = lines[i].replace(new RegExp(kw, 'gi'), '').trim();
+            issuer = rest || (lines[i + 1] || '');
+            break;
+          }
+        }
+        if (issuer) break;
+      }
+      // Fallback: look for known issuer names
+      const knownIssuers = [
+        'dicoding', 'alibaba cloud', 'aws', 'google', 'microsoft', 'coursera', 'udemy',
+        'rakamin', 'revou', 'bangkit', 'kominfo', 'bppt', 'kimia farma', 'telkom', 'mandiri', 'cisco', 'oracle'
+      ];
+      if (!issuer) {
+        for (const line of lines) {
+          for (const known of knownIssuers) {
+            if (line.toLowerCase().includes(known)) {
+              issuer = line;
+              break;
+            }
+          }
+          if (issuer) break;
+        }
+      }
+
+      // ---- Extract PERIOD ----
+      // Match months, years, or date ranges
+      let period = '';
+      const monthNames = '(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)';
+      const datePatterns = [
+        new RegExp(`${monthNames}\\s+\\d{4}\\s*[-–]\\s*${monthNames}\\s+\\d{4}`, 'i'),
+        new RegExp(`\\d{1,2}\\s+${monthNames}\\s+\\d{4}`, 'i'),
+        new RegExp(`${monthNames}\\s+\\d{1,2}[,\\s]+\\d{4}`, 'i'),
+        new RegExp(`${monthNames}\\s+\\d{4}`, 'i'),
+        /\d{4}\s*[-–]\s*\d{4}/,
+        /\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}/,
+      ];
+      for (const line of lines) {
+        for (const pat of datePatterns) {
+          const match = line.match(pat);
+          if (match) {
+            period = match[0].trim();
+            break;
+          }
+        }
+        if (period) break;
+      }
+
+      // ---- Extract DESCRIPTION ----
+      // Look for descriptive paragraph lines (longer, sentence-like)
+      let description = '';
+      const descKeywords = ['has successfully', 'telah berhasil', 'successfully completed', 'menyelesaikan', 'completed the', 'for completing', 'has completed', 'is hereby', 'diberikan kepada', 'awarded to'];
+      for (let i = 0; i < lines.length; i++) {
+        const lower = lines[i].toLowerCase();
+        for (const kw of descKeywords) {
+          if (lower.includes(kw) && lines[i].length > 20) {
+            // Grab this line + next 1-2 lines as description
+            const descLines = [lines[i]];
+            if (lines[i + 1] && lines[i + 1].length > 10) descLines.push(lines[i + 1]);
+            description = descLines.join(' ').slice(0, 250);
+            break;
+          }
+        }
+        if (description) break;
+      }
+
+      const isTextEmpty = !rawText || rawText.trim().length < 10;
+      
+      res.json({
+        success: true,
+        extracted: {
+          title: title.slice(0, 120),
+          issuer: issuer.slice(0, 100),
+          period: period.slice(0, 50),
+          description: description.slice(0, 250),
+          rawText: rawText.slice(0, 500) // First 500 chars for debugging
+        },
+        warning: isTextEmpty ? 'Teks PDF tidak dapat diekstrak otomatis (kualitas gambar terlalu rendah). Silakan isi manual.' : null
+      });
+    } catch (parseErr) {
+      console.error('PDF parse/OCR error:', parseErr);
+      const errMsg = parseErr && parseErr.message ? parseErr.message : String(parseErr);
+      res.json({
+        success: true,
+        extracted: { title: '', issuer: '', period: '', description: '', rawText: '' },
+        warning: 'Gagal memproses PDF (' + errMsg.slice(0, 50) + '). Silakan isi manual.'
+      });
+    }
+  });
+});
+
+// CRUD Certifications
+app.post('/admin/api/certifications', requireAuth, (req, res) => {
+  const portfolio = getPortfolioData();
+  const { action, index, certification } = req.body;
+
+  // Initialize certifications array if not exists
+  if (!portfolio.certifications) {
+    portfolio.certifications = [];
+  }
+
+  if (action === 'create') {
+    portfolio.certifications.unshift(certification);
+  } else if (action === 'update') {
+    const idx = parseInt(index);
+    if (isNaN(idx) || idx < 0 || idx >= portfolio.certifications.length) {
+      return res.status(400).json({ error: 'Index tidak valid.' });
+    }
+    portfolio.certifications[idx] = certification;
+  } else if (action === 'delete') {
+    const idx = parseInt(index);
+    if (isNaN(idx) || idx < 0 || idx >= portfolio.certifications.length) {
+      return res.status(400).json({ error: 'Index tidak valid.' });
+    }
+    portfolio.certifications.splice(idx, 1);
+  } else {
+    return res.status(400).json({ error: 'Aksi tidak dikenal.' });
+  }
+
+  if (savePortfolioData(portfolio)) {
+    return res.json({ success: true });
+  }
+  res.status(500).json({ error: 'Gagal memproses sertifikat.' });
 });
 
 // Delete Contact Message

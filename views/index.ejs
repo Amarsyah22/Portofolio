@@ -3,508 +3,415 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio <%= profile.name %> - <%= profile.title %>. Lihat proyek, keahlian, dan pengalaman saya.">
-    <meta name="keywords" content="portfolio, web developer, full stack, Node.js, Express, EJS, Indonesia">
-    <meta name="author" content="<%= profile.name %>">
-    <title><%= profile.name %> | <%= profile.title %></title>
-
+    <title>Portfolio <%= profile.name %></title>
+    
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Inline script to prevent theme flash -->
+    <script>
+        const currentTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (currentTheme === 'light' || (!currentTheme && !systemPrefersDark)) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    </script>
 </head>
 <body>
 
-    <!-- ==================== PRELOADER ==================== -->
-    <div id="preloader" class="preloader">
-        <div class="preloader-inner">
-            <div class="preloader-logo"><%= profile.initials %></div>
-            <div class="preloader-bar"><div class="preloader-progress"></div></div>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#home" class="nav-brand"><%= profile.initials %></a>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li class="nav-controls">
+                    <button class="lang-toggle notranslate" id="lang-toggle" aria-label="Toggle Language">ID</button>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
         </div>
-    </div>
+    </nav>
 
-    <!-- ==================== NAVIGATION ==================== -->
-    <header>
-        <nav id="navbar" class="navbar" aria-label="Main navigation">
-            <div class="container nav-container">
-                <a href="#home" class="nav-logo" aria-label="Home">
-                    <span class="logo-text"><%= profile.initials %></span>
-                </a>
-
-                <ul id="nav-menu" class="nav-menu">
-                    <li><a href="#home" class="nav-link active">Home</a></li>
-                    <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#skills" class="nav-link">Skills</a></li>
-                    <li><a href="#experience" class="nav-link">Experience</a></li>
-                    <li><a href="#projects" class="nav-link">Projects</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
-                </ul>
-
-                <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-                    <span class="hamburger-line"></span>
-                    <span class="hamburger-line"></span>
-                    <span class="hamburger-line"></span>
-                </button>
+    <!-- HERO SECTION -->
+    <header id="home" class="hero">
+        <div class="hero-bg-shapes">
+            <div class="hero-shape hero-shape-1"></div>
+            <div class="hero-shape hero-shape-2"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-text reveal">
+                <h1>Hi, I'm <br><span class="text-gradient"><%= profile.name %></span></h1>
+                <p><%= profile.title %></p>
+                
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">
+                        Contact Me <i class="fa-solid fa-paper-plane"></i>
+                    </a>
+                    <button onclick="openPdfModal('<%= profile.cv %>')" class="btn btn-outline">
+                        Preview CV <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
             </div>
-        </nav>
+            
+            <div class="hero-image-wrapper reveal" style="transition-delay: 0.2s;">
+                <div class="hero-image-backdrop"></div>
+                <img src="<%= profile.image %>" alt="<%= profile.name %>" class="hero-image">
+            </div>
+        </div>
     </header>
 
-    <main>
-        <!-- ==================== HERO SECTION ==================== -->
-        <section id="home" class="hero-section">
-            <div class="hero-particles" id="hero-particles"></div>
-            <div class="hero-shapes">
-                <div class="shape shape-1"></div>
-                <div class="shape shape-2"></div>
-                <div class="shape shape-3"></div>
-                <div class="shape shape-4"></div>
-                <div class="shape shape-5"></div>
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">About <span class="text-gradient">Me</span></h2>
+                <p class="section-subtitle">Information System Graduate & IT Professional</p>
             </div>
-            <div class="container hero-container">
-                <div class="hero-content" data-scroll="fade-up">
-                    <p class="hero-greeting">
-                        <span class="greeting-wave">👋</span> Halo, Saya
-                    </p>
-                    <h1 class="hero-name">
-                        <span class="gradient-text"><%= profile.name %></span>
-                    </h1>
-                    <div class="hero-title-wrapper">
-                        <span class="hero-title-prefix">Seorang </span>
-                        <span id="typed-text" class="typed-text"></span>
-                        <span class="cursor">|</span>
-                    </div>
-                    <p class="hero-description">
-                        IT Professional & Web Developer dengan keahlian di IT Support, Database Management, dan pengembangan aplikasi web Full-Stack.
-                    </p>
-                    <div class="hero-cta">
-                        <a href="#projects" class="btn btn-primary" id="btn-projects">
-                            <i class="fa-solid fa-rocket"></i> Lihat Proyek
-                        </a>
-                        <a href="#contact" class="btn btn-outline" id="btn-contact">
-                            <i class="fa-solid fa-envelope"></i> Hubungi Saya
-                        </a>
-                    </div>
-                    <div class="hero-social">
-                        <a href="<%= profile.github %>" class="social-link" aria-label="GitHub" target="_blank" rel="noopener">
-                            <i class="fa-brands fa-github"></i>
-                        </a>
-                        <a href="<%= profile.linkedin %>" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
-                            <i class="fa-brands fa-linkedin-in"></i>
-                        </a>
-                        <a href="<%= profile.instagram %>" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="<%= profile.twitter %>" class="social-link" aria-label="Twitter" target="_blank" rel="noopener">
-                            <i class="fa-brands fa-x-twitter"></i>
-                        </a>
-                    </div>
+            
+            <div class="about-grid reveal">
+                <div class="about-text">
+                    <p><%= profile.bio %></p>
+                    <p><%= profile.bio2 %></p>
                 </div>
-            </div>
-            <div class="scroll-indicator" aria-hidden="true">
-                <div class="scroll-mouse">
-                    <div class="scroll-wheel"></div>
-                </div>
-                <span>Scroll Down</span>
-            </div>
-        </section>
-
-        <!-- ==================== ABOUT SECTION ==================== -->
-        <section id="about" class="section about-section">
-            <div class="container">
-                <div class="section-header" data-scroll="fade-up">
-                    <span class="section-tag"><i class="fa-solid fa-user"></i> Tentang Saya</span>
-                    <h2 class="section-title">Kenali Saya Lebih Dekat</h2>
-                    <div class="section-line"></div>
-                </div>
-
-                <div class="about-grid">
-                    <div class="about-image" data-scroll="fade-right">
-                        <div class="about-photo-wrapper">
-                            <div class="about-photo-placeholder">
-                                <% if (profile.image) { %>
-                                    <img src="<%= profile.image %>" alt="<%= profile.name %>" class="about-photo">
-                                <% } else { %>
-                                    <span><%= profile.initials %></span>
-                                <% } %>
-                            </div>
-                            <div class="about-photo-decoration"></div>
-                            <div class="about-photo-dots"></div>
-                        </div>
-                    </div>
-
-                    <div class="about-content" data-scroll="fade-left">
-                        <h3 class="about-subtitle">
-                            <span class="gradient-text"><%= profile.title %></span> yang berdomisili di <%= profile.location %>
-                        </h3>
-                        <p class="about-text"><%= profile.bio %></p>
-                        <p class="about-text"><%= profile.bio2 %></p>
-
-                        <div class="about-info-grid">
-                            <div class="about-info-item">
-                                <i class="fa-solid fa-envelope"></i>
-                                <div>
-                                    <span class="info-label">Email</span>
-                                    <span class="info-value"><%= profile.email %></span>
-                                </div>
-                            </div>
-                            <div class="about-info-item">
-                                <i class="fa-solid fa-phone"></i>
-                                <div>
-                                    <span class="info-label">Telepon</span>
-                                    <span class="info-value"><%= profile.phone %></span>
-                                </div>
-                            </div>
-                            <div class="about-info-item">
-                                <i class="fa-solid fa-location-dot"></i>
-                                <div>
-                                    <span class="info-label">Lokasi</span>
-                                    <span class="info-value"><%= profile.location %></span>
-                                </div>
-                            </div>
-                            <div class="about-info-item">
-                                <i class="fa-solid fa-circle-check"></i>
-                                <div>
-                                    <span class="info-label">Status</span>
-                                    <span class="info-value available">Tersedia untuk Hire</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <a href="https://www.linkedin.com/in/amarsyahsusantoputra" target="_blank" rel="noopener" class="btn btn-primary">
-                            <i class="fa-brands fa-linkedin-in"></i> LinkedIn Profile
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Stats -->
-                <div class="stats-grid" data-scroll="fade-up">
-                    <% stats.forEach(function(stat) { %>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="<%= stat.icon %>"></i></div>
-                        <div class="stat-number" data-target="<%= stat.number %>" data-suffix="<%= stat.suffix %>">0<%= stat.suffix %></div>
-                        <div class="stat-label"><%= stat.label %></div>
-                    </div>
-                    <% }); %>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== SKILLS SECTION ==================== -->
-        <section id="skills" class="section skills-section">
-            <div class="container">
-                <div class="section-header" data-scroll="fade-up">
-                    <span class="section-tag"><i class="fa-solid fa-code"></i> Keahlian</span>
-                    <h2 class="section-title">Teknologi & Keahlian</h2>
-                    <div class="section-line"></div>
-                </div>
-
-                <div class="skills-grid">
-                    <!-- Skill Bars -->
-                    <div class="skills-bars" data-scroll="fade-right">
-                        <% Object.keys(skills).forEach(function(category) { %>
-                        <div class="skill-category">
-                            <h3 class="skill-category-title"><%= category %></h3>
-                            <% skills[category].forEach(function(skill) { %>
-                            <div class="skill-item">
-                                <div class="skill-header">
-                                    <span class="skill-name">
-                                        <i class="<%= skill.icon %>"></i>
-                                        <%= skill.name %>
-                                    </span>
-                                    <span class="skill-percent"><%= skill.percent %>%</span>
-                                </div>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-width="<%= skill.percent %>"></div>
-                                </div>
-                            </div>
-                            <% }); %>
+                <div class="about-stats">
+                    <div class="skills-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <% (stats || []).forEach(function(stat) { %>
+                        <div class="skill-card">
+                            <i class="<%= stat.icon %> skill-icon"></i>
+                            <h3 style="font-size: 2rem; color: var(--accent-primary);"><%= stat.number %><%= stat.suffix %></h3>
+                            <p class="skill-name" style="color: var(--tx-2);"><%= stat.label %></p>
                         </div>
                         <% }); %>
                     </div>
-
-                    <!-- Tech Badges -->
-                    <div class="tech-badges" data-scroll="fade-left">
-                        <h3 class="skill-category-title">Tech Stack</h3>
-                        <div class="badges-grid">
-                            <% 
-                            let allSkills = [];
-                            Object.keys(skills).forEach(function(cat) {
-                                skills[cat].forEach(function(s) {
-                                    allSkills.push(s);
-                                });
-                            });
-                            allSkills.forEach(function(skill, idx) {
-                            %>
-                            <div class="badge-item" data-scroll-delay="<%= idx * 100 %>">
-                                <i class="<%= skill.icon %>"></i>
-                                <span><%= skill.name %></span>
-                            </div>
-                            <% }); %>
-                        </div>
-                    </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ==================== EXPERIENCE SECTION ==================== -->
-        <section id="experience" class="section experience-section">
-            <div class="container">
-                <div class="section-header" data-scroll="fade-up">
-                    <span class="section-tag"><i class="fa-solid fa-briefcase"></i> Pengalaman</span>
-                    <h2 class="section-title">Perjalanan Karir Saya</h2>
-                    <div class="section-line"></div>
+    <!-- SKILLS SECTION (TABS) -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">My <span class="text-gradient">Skills</span></h2>
+                <p class="section-subtitle">Technologies and tools I work with every day.</p>
+            </div>
+            
+            <div class="skills-container reveal">
+                <div class="skills-tabs">
+                    <button class="skill-tab-btn active" data-target="frontend">Frontend</button>
+                    <button class="skill-tab-btn" data-target="backend">Backend</button>
+                    <button class="skill-tab-btn" data-target="tools">Tools</button>
                 </div>
+                
+                <div class="skills-content active" id="frontend">
+                    <% (skills?.Frontend || []).forEach(function(skill) { %>
+                    <div class="skill-card">
+                        <i class="<%= skill.icon %> skill-icon text-gradient"></i>
+                        <div class="skill-name"><%= skill.name %></div>
+                    </div>
+                    <% }); %>
+                </div>
+                
+                <div class="skills-content" id="backend">
+                    <% (skills?.Backend || []).forEach(function(skill) { %>
+                    <div class="skill-card">
+                        <i class="<%= skill.icon %> skill-icon text-gradient"></i>
+                        <div class="skill-name"><%= skill.name %></div>
+                    </div>
+                    <% }); %>
+                </div>
+                
+                <div class="skills-content" id="tools">
+                    <% (skills?.Tools || []).forEach(function(skill) { %>
+                    <div class="skill-card">
+                        <i class="<%= skill.icon %> skill-icon text-gradient"></i>
+                        <div class="skill-name"><%= skill.name %></div>
+                    </div>
+                    <% }); %>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                <div class="timeline">
-                    <div class="timeline-line"></div>
-                    <% experiences.forEach(function(exp, idx) { %>
-                    <div class="timeline-item <%= idx % 2 === 0 ? 'left' : 'right' %>" data-scroll="<%= idx % 2 === 0 ? 'fade-right' : 'fade-left' %>">
-                        <div class="timeline-dot">
-                            <i class="<%= exp.icon %>"></i>
-                        </div>
-                        <div class="timeline-card">
-                            <div class="timeline-card-header">
+    <!-- EXPERIENCE SECTION (TIMELINE) -->
+    <section id="experience" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">My <span class="text-gradient">Experience</span></h2>
+                <p class="section-subtitle">My professional career journey.</p>
+            </div>
+            
+            <div class="timeline reveal">
+                <% (experiences || []).forEach(function(exp, idx) { %>
+                <div class="timeline-item reveal" style="transition-delay: <%= idx * 0.1 %>s;">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
                                 <h3 class="timeline-title"><%= exp.title %></h3>
-                                <span class="timeline-company">
-                                    <i class="fa-solid fa-building"></i>
-                                    <%= exp.company %>
-                                </span>
-                                <% if (exp.location) { %>
-                                <span class="timeline-period" style="color: var(--accent-cyan);">
-                                    <i class="fa-solid fa-location-dot"></i>
-                                    <%= exp.location %>
-                                </span>
-                                <% } %>
-                                <span class="timeline-period">
-                                    <i class="fa-regular fa-calendar"></i>
-                                    <%= exp.period %>
-                                </span>
+                                <div class="timeline-company"><i class="<%= exp.icon %>"></i> <%= exp.company %></div>
                             </div>
-                            <p class="timeline-description"><%= exp.description %></p>
-                            <ul class="timeline-highlights">
-                                <% exp.highlights.forEach(function(highlight) { %>
-                                <li><i class="fa-solid fa-check"></i> <%= highlight %></li>
-                                <% }); %>
-                            </ul>
+                            <span class="timeline-period"><%= exp.period %></span>
                         </div>
-                    </div>
-                    <% }); %>
-                </div>
-
-                <!-- Education & Organizations -->
-                <div class="edu-org-grid" data-scroll="fade-up">
-                    <div class="education-column">
-                        <h3 class="subsection-title"><i class="fa-solid fa-graduation-cap"></i> Pendidikan</h3>
-                        <div class="education-cards">
-                            <% education.forEach(function(edu) { %>
-                            <div class="education-card">
-                                <div class="education-icon"><i class="<%= edu.icon %>"></i></div>
-                                <div class="education-info">
-                                    <h4><%= edu.degree %></h4>
-                                    <p><%= edu.school %></p>
-                                    <span class="education-period"><%= edu.period %></span>
-                                    <% if (edu.highlights && edu.highlights.length > 0) { %>
-                                    <ul class="edu-highlights">
-                                        <% edu.highlights.forEach(function(h) { %>
-                                        <li><i class="fa-solid fa-certificate"></i> <%= h %></li>
-                                        <% }); %>
-                                    </ul>
-                                    <% } %>
+                        <p class="timeline-desc"><%= exp.description %></p>
+                        <ul class="timeline-highlights">
+                            <% exp.highlights.forEach(function(hl) { %>
+                            <li><%= hl %></li>
+                            <% }); %>
+                        </ul>
+                        <% if (exp.gallery && exp.gallery.length > 0) { %>
+                        <div class="timeline-gallery-section" style="margin-top: 30px;">
+                            <h4 style="font-size: 0.95rem; font-weight: 800; letter-spacing: 1px; color: var(--tx-1); margin-bottom: 15px; text-transform: uppercase;">GALLERY :</h4>
+                            <div class="gallery-slider-wrapper" style="position: relative;">
+                                <button type="button" class="gallery-slider-btn prev" onclick="scrollGallery(this, 'left')">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <div class="gallery-grid">
+                                    <% exp.gallery.forEach(function(item, imgIdx) { %>
+                                    <div class="gallery-item" onclick="openGalleryModal(<%= idx %>, <%= imgIdx %>)">
+                                        <img src="<%= item.image %>" alt="<%= item.caption %>" class="gallery-img" loading="lazy">
+                                    </div>
+                                    <% }); %>
                                 </div>
+                                <button type="button" class="gallery-slider-btn next" onclick="scrollGallery(this, 'right')">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
                             </div>
+                        </div>
+                        <% } %>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Featured <span class="text-gradient">Projects</span></h2>
+                <p class="section-subtitle">Showcasing some of my best work.</p>
+            </div>
+            
+            <div class="projects-grid">
+                <% (projects || []).forEach(function(project, idx) { %>
+                <div class="project-card reveal" style="transition-delay: <%= idx * 0.1 %>s;">
+                    <div class="project-img-wrapper" style="background: <%= project.color %>;">
+                        <% if (project.image) { %>
+                            <img src="<%= project.image %>" alt="<%= project.title %>" class="project-thumbnail" loading="lazy">
+                        <% } else if (project.link && project.link !== '#') { %>
+                            <img src="https://api.microlink.io/?url=<%= encodeURIComponent(project.link) %>&screenshot=true&meta=false&embed=screenshot.url" alt="Preview of <%= project.title %>" class="project-thumbnail" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <i class="<%= project.icon %> fallback-project-icon" style="display: none;"></i>
+                        <% } else { %>
+                            <i class="<%= project.icon %>"></i>
+                        <% } %>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title"><%= project.title %></h3>
+                        <p class="project-desc"><%= project.description %></p>
+                        <div class="project-tags">
+                            <% project.tags.forEach(function(tag) { %>
+                            <span class="project-tag"><%= tag %></span>
                             <% }); %>
                         </div>
-                    </div>
-
-                    <div class="organization-column">
-                        <h3 class="subsection-title"><i class="fa-solid fa-shield-halved"></i> Organisasi</h3>
-                        <div class="education-cards">
-                            <% organizations.forEach(function(org) { %>
-                            <div class="education-card">
-                                <div class="education-icon"><i class="<%= org.icon %>"></i></div>
-                                <div class="education-info">
-                                    <h4><%= org.title %></h4>
-                                    <p><%= org.company %></p>
-                                    <span class="education-period"><%= org.period %></span>
-                                </div>
-                            </div>
-                            <% }); %>
+                        <div class="project-actions">
+                            <a href="<%= project.link %>" class="btn btn-primary" target="_blank">
+                                <i class="fa-solid fa-eye"></i> Details
+                            </a>
+                            <% if (project.source && project.source !== '#') { %>
+                            <a href="<%= project.source %>" class="btn btn-outline" target="_blank">
+                                <i class="fa-brands fa-github"></i> Source
+                            </a>
+                            <% } %>
                         </div>
                     </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section id="certifications" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title"><span class="text-gradient">Certifications</span> & Achievements</h2>
+            </div>
+            
+            <div class="certs-grid" id="certifications-grid">
+                <% (certifications || []).forEach(function(cert, idx) { %>
+                <div class="cert-card reveal cert-item" style="transition-delay: <%= (idx % 6) * 0.1 %>s;" onclick="openPdfModal('<%= cert.image %>')">
+                    <div class="cert-card-header">
+                        <div class="cert-card-bg">
+                            <canvas class="pdf-preview" data-pdf-url="<%= cert.image %>"></canvas>
+                            <i class="fa-solid fa-certificate fallback-icon"></i>
+                        </div>
+                        <div class="cert-card-overlay">
+                            <span>Click to view PDF</span>
+                        </div>
+                    </div>
+                    <div class="cert-card-content">
+                        <h3 class="cert-title"><%= cert.title %></h3>
+                        <div class="cert-meta">
+                            <span class="cert-issuer"><i class="fa-regular fa-building"></i> <%= cert.issuer %></span>
+                            <span class="cert-period"><i class="fa-regular fa-calendar"></i> <%= cert.period %></span>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+
+            <% if (certifications && certifications.length > 6) { %>
+            <div class="pagination-container" id="cert-pagination">
+                <button class="pagination-btn" id="cert-prev" disabled><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="pagination-numbers" id="cert-numbers">
+                    <!-- Numbers generated by JS -->
+                </div>
+                <button class="pagination-btn" id="cert-next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <% } %>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+        <div class="container reveal">
+            <div class="contact-wrapper">
+                <h2>Let's <span class="text-gradient">Work Together</span></h2>
+                <p style="color: var(--tx-2); font-size: 1.1rem; max-width: 500px; margin: 0 auto;">
+                    Have an exciting project in mind or just want to say hi? Feel free to reach out to me!
+                </p>
+                
+                <div class="contact-links">
+                    <a href="mailto:<%= profile.email %>" class="contact-item">
+                        <i class="fa-solid fa-envelope"></i> <%= profile.email %>
+                    </a>
+                    <a href="tel:<%= profile.phone %>" class="contact-item">
+                        <i class="fa-solid fa-phone"></i> <%= profile.phone %>
+                    </a>
+                    <a href="<%= profile.linkedin %>" class="contact-item" target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+                    </a>
+                    <a href="<%= profile.github %>" class="contact-item" target="_blank">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ==================== PROJECTS SECTION ==================== -->
-        <section id="projects" class="section projects-section">
-            <div class="container">
-                <div class="section-header" data-scroll="fade-up">
-                    <span class="section-tag"><i class="fa-solid fa-folder-open"></i> Proyek</span>
-                    <h2 class="section-title">Proyek Terbaru Saya</h2>
-                    <div class="section-line"></div>
-                </div>
-
-                <!-- Filter Buttons - hidden since only 1 project -->
-
-                <!-- Projects Grid -->
-                <div class="projects-grid">
-                    <% projects.forEach(function(project, idx) { %>
-                    <article class="project-card" data-category="<%= project.category %>" data-scroll="fade-up" data-scroll-delay="<%= idx * 100 %>">
-                        <div class="project-image" style="background: <%= project.color %>;">
-                            <div class="project-image-icon">
-                                <i class="<%= project.icon %>"></i>
-                            </div>
-                            <div class="project-overlay">
-                                <a href="<%= project.link %>" class="project-btn" aria-label="Visit Project" target="<%= project.link !== '#' ? '_blank' : '_self' %>" rel="noopener">
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Kunjungi
-                                </a>
-                                <% if (project.source && project.source !== '#') { %>
-                                <a href="<%= project.source %>" class="project-btn" aria-label="Source Code" target="_blank" rel="noopener">
-                                    <i class="fa-brands fa-github"></i> Source
-                                </a>
-                                <% } %>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <h3 class="project-title"><%= project.title %></h3>
-                            <p class="project-description"><%= project.description %></p>
-                            <div class="project-tags">
-                                <% project.tags.forEach(function(tag) { %>
-                                <span class="project-tag"><%= tag %></span>
-                                <% }); %>
-                            </div>
-                        </div>
-                    </article>
-                    <% }); %>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== CONTACT SECTION ==================== -->
-        <section id="contact" class="section contact-section">
-            <div class="container">
-                <div class="section-header" data-scroll="fade-up">
-                    <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Kontak</span>
-                    <h2 class="section-title">Mari Bekerja Sama</h2>
-                    <div class="section-line"></div>
-                    <p class="section-subtitle">Punya proyek menarik? Jangan ragu untuk menghubungi saya!</p>
-                </div>
-
-                <div class="contact-info-only" data-scroll="fade-up">
-                    <div class="contact-card">
-                        <div class="contact-card-icon">
-                            <i class="fa-solid fa-envelope"></i>
-                        </div>
-                        <div class="contact-card-content">
-                            <h4>Email</h4>
-                            <a href="mailto:<%= profile.email %>"><%= profile.email %></a>
-                        </div>
-                    </div>
-
-                    <div class="contact-card">
-                        <div class="contact-card-icon">
-                            <i class="fa-solid fa-phone"></i>
-                        </div>
-                        <div class="contact-card-content">
-                            <h4>Telepon</h4>
-                            <a href="tel:<%= profile.phone %>"><%= profile.phone %></a>
-                        </div>
-                    </div>
-
-                    <div class="contact-card">
-                        <div class="contact-card-icon">
-                            <i class="fa-solid fa-location-dot"></i>
-                        </div>
-                        <div class="contact-card-content">
-                            <h4>Lokasi</h4>
-                            <p><%= profile.location %></p>
-                        </div>
-                    </div>
-
-                    <div class="contact-socials">
-                        <h4>Ikuti Saya</h4>
-                        <div class="contact-social-links">
-                            <a href="<%= profile.github %>" class="contact-social-link" aria-label="GitHub" target="_blank" rel="noopener">
-                                <i class="fa-brands fa-github"></i>
-                            </a>
-                            <a href="<%= profile.linkedin %>" class="contact-social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
-                                <i class="fa-brands fa-linkedin-in"></i>
-                            </a>
-                            <a href="<%= profile.instagram %>" class="contact-social-link" aria-label="Instagram" target="_blank" rel="noopener">
-                                <i class="fa-brands fa-instagram"></i>
-                            </a>
-                            <a href="<%= profile.twitter %>" class="contact-social-link" aria-label="Twitter" target="_blank" rel="noopener">
-                                <i class="fa-brands fa-x-twitter"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ==================== FOOTER ==================== -->
+    <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#home" class="footer-logo"><%= profile.initials %></a>
-                    <p class="footer-description">
-                        Membangun solusi digital yang inovatif dan berkesan. Mari wujudkan ide Anda bersama saya.
-                    </p>
-                    <div class="footer-socials">
-                        <a href="<%= profile.github %>" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                        <a href="<%= profile.linkedin %>" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="<%= profile.instagram %>" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="<%= profile.twitter %>" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-                    </div>
-                </div>
-                <div class="footer-links">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#skills">Skills</a></li>
-                        <li><a href="#projects">Projects</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-contact">
-                    <h4>Contact</h4>
-                    <ul>
-                        <li><i class="fa-solid fa-envelope"></i> <%= profile.email %></li>
-                        <li><i class="fa-solid fa-phone"></i> <%= profile.phone %></li>
-                        <li><i class="fa-solid fa-location-dot"></i> <%= profile.location %></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; <%= new Date().getFullYear() %> <%= profile.name %>. All rights reserved.</p>
-                <p>Built with <i class="fa-solid fa-heart" style="color: #ec4899;"></i> and Node.js</p>
-            </div>
+            <p>&copy; amarsyah <%= new Date().getFullYear() %></p>
         </div>
     </footer>
 
-    <!-- Back to Top Button -->
-    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
-        <i class="fa-solid fa-arrow-up"></i>
-    </button>
+    <!-- GOOGLE TRANSLATE HIDDEN ELEMENT -->
+    <div id="google_translate_element" style="display: none;"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage: 'id', includedLanguages: 'en,id', autoDisplay: false}, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="toast">
-        <div class="toast-content">
-            <i class="toast-icon"></i>
-            <span class="toast-message"></span>
+    <!-- PDF MODAL -->
+    <div id="pdf-modal" class="modal">
+        <div class="modal-backdrop" onclick="closePdfModal()"></div>
+        <div class="modal-content">
+            <div class="modal-actions">
+                <a id="pdf-download-btn" href="#" download class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem; border-radius: 8px;">
+                    Download <i class="fa-solid fa-download"></i>
+                </a>
+                <button class="modal-close" onclick="closePdfModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <iframe id="pdf-iframe" src="" frameborder="0"></iframe>
+            </div>
         </div>
     </div>
 
+    <!-- Pass data to frontend safely before any potential errors -->
+    <script>
+        window.portfolioExperiences = <%- JSON.stringify(experiences || []) %>;
+    </script>
+    
+    <!-- PDF.js for rendering certificate previews -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js" defer></script>
+    <script>
+        // Wait for deferred PDF.js to load before configuring
+        window.addEventListener('DOMContentLoaded', function() {
+            if (typeof pdfjsLib !== 'undefined') {
+                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+            }
+        });
+    </script>
+    
+    <!-- GALLERY MODAL -->
+    <div id="gallery-modal" class="gallery-modal">
+        <div class="gallery-modal-backdrop" onclick="closeGalleryModal()"></div>
+        <div class="gallery-modal-content">
+            <div class="gallery-modal-header">
+                <h3 id="gallery-modal-title">Gallery</h3>
+                <button class="gallery-modal-close" onclick="closeGalleryModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="gallery-modal-body">
+                <div class="gallery-modal-main">
+                    <button class="gallery-nav-btn prev-btn" onclick="prevGalleryImage()"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="gallery-image-container">
+                        <img id="gallery-main-img" src="" alt="Gallery Image">
+                    </div>
+                    <button class="gallery-nav-btn next-btn" onclick="nextGalleryImage()"><i class="fa-solid fa-chevron-right"></i></button>
+                    
+                    <div class="gallery-thumbnails" id="gallery-thumbnails">
+                        <!-- Thumbnails generated by JS -->
+                    </div>
+                </div>
+                <div class="gallery-modal-sidebar">
+                    <h4 id="gallery-sidebar-title">Team</h4>
+                    <div class="gallery-sidebar-info">
+                        <div class="info-item">
+                            <i class="fa-regular fa-calendar"></i>
+                            <div>
+                                <span class="info-label">TIMELINE</span>
+                                <span class="info-value" id="gallery-sidebar-period"></span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <span class="info-label">LOCATION</span>
+                                <span class="info-value" id="gallery-sidebar-location"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
     <!-- JavaScript -->
-    <script src="/js/main.js"></script>
+    <script src="/js/main.js" defer></script>
 </body>
 </html>

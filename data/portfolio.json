@@ -8,11 +8,12 @@
     "email": "amarsusanto32@gmail.com",
     "phone": "+62 878 7819 5278",
     "location": "Bekasi, Jawa Barat, Indonesia",
-    "github": "#",
+    "github": "https://github.com/Amarsyah22",
     "linkedin": "https://www.linkedin.com/in/amarsyahsusantoputra",
     "instagram": "#",
     "twitter": "#",
-    "image": "/images/profile.png"
+    "image": "/images/profile.png",
+    "cv": "/uploads/cv.pdf"
   },
   "stats": [
     {
@@ -56,6 +57,16 @@
         "name": "JavaScript",
         "percent": 82,
         "icon": "fa-brands fa-js"
+      },
+      {
+        "name": "Bootstrap",
+        "percent": 85,
+        "icon": "fa-brands fa-bootstrap"
+      },
+      {
+        "name": "Tailwind CSS",
+        "percent": 80,
+        "icon": "fa-solid fa-wind"
       }
     ],
     "Backend": [
@@ -78,6 +89,11 @@
         "name": "MySQL",
         "percent": 87,
         "icon": "fa-solid fa-database"
+      },
+      {
+        "name": "Laravel",
+        "percent": 80,
+        "icon": "fa-brands fa-laravel"
       }
     ],
     "Tools": [
@@ -87,9 +103,24 @@
         "icon": "fa-brands fa-github"
       },
       {
+        "name": "Git",
+        "percent": 85,
+        "icon": "fa-brands fa-git-alt"
+      },
+      {
         "name": "Microsoft Office",
         "percent": 90,
         "icon": "fa-regular fa-file-excel"
+      },
+      {
+        "name": "Canva",
+        "percent": 85,
+        "icon": "fa-solid fa-palette"
+      },
+      {
+        "name": "VS Code",
+        "percent": 95,
+        "icon": "fa-solid fa-file-code"
       }
     ]
   },
@@ -97,8 +128,8 @@
     {
       "title": "IT Administrator",
       "company": "Direktorat Jenderal Pemasyarakatan",
-      "location": "Jakarta Pusat",
       "period": "Nov 2025 – Mei 2026",
+      "location": "Jakarta Pusat",
       "icon": "fa-solid fa-building-shield",
       "description": "Mengelola database dan infrastruktur IT untuk mendukung operasional sistem informasi lembaga pemerintah.",
       "highlights": [
@@ -108,6 +139,60 @@
         "Berkoordinasi dengan tim IT untuk menyelesaikan kendala teknis",
         "Melakukan verifikasi sistem setelah pembaruan untuk memastikan aplikasi berfungsi dengan baik",
         "Memvalidasi kebutuhan pengguna sebelum implementasi"
+      ],
+      "gallery": [
+        {
+          "image": "/uploads/gallery_1785936987283.jpeg",
+          "caption": ""
+        },
+        {
+          "image": "/uploads/gallery_1785937063137.jpeg",
+          "caption": ""
+        },
+        {
+          "image": "/uploads/gallery_1785937132126.jpeg",
+          "caption": ""
+        },
+        {
+          "image": "/uploads/gallery_1785937198202.jpeg",
+          "caption": ""
+        },
+        {
+          "image": "/uploads/gallery_1785937812872.jpeg",
+          "caption": ""
+        },
+        {
+          "image": "/uploads/gallery_1785938017292.jpeg",
+          "caption": ""
+        },
+        {
+          "image": "/uploads/gallery_1785938117983.jpeg",
+          "caption": ""
+        },
+        {
+          "image": "/uploads/gallery_1785938156942.jpeg",
+          "caption": ""
+        },
+        {
+          "image": "/uploads/gallery_1785938194740.jpeg",
+          "caption": ""
+        },
+        {
+          "image": "/uploads/gallery_1785938231320.jpeg",
+          "caption": ""
+        },
+        {
+          "image": "/uploads/gallery_1785938288993.jpeg",
+          "caption": ""
+        },
+        {
+          "image": "/uploads/gallery_1785938327127.jpeg",
+          "caption": ""
+        },
+        {
+          "image": "/uploads/gallery_1785938395152.jpeg",
+          "caption": ""
+        }
       ]
     },
     {
@@ -190,7 +275,16 @@
       "title": "Katalog PROPAS – Ditjenpas",
       "description": "Website katalog produk resmi Direktorat Jenderal Pemasyarakatan (Ditjenpas) yang menampilkan produk-produk dari seluruh unit kerja. Dilengkapi fitur pencarian, filter kategori & wilayah, dark mode, multi-bahasa, serta sistem admin untuk manajemen produk.",
       "category": "web",
-      "tags": ["HTML5", "CSS3", "JavaScript", "Firebase", "Responsive"],
+      "tags": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Node.js",
+        "Bootstrap",
+        "Firebase",
+        "Responsive"
+      ],
+      "image": "",
       "color": "linear-gradient(135deg, #1a56db, #0ea5e9)",
       "icon": "fa-solid fa-store",
       "link": "https://propas.kemandirian.com/",
@@ -229,6 +323,113 @@
         "Melakukan patroli keamanan dan memastikan kenyamanan publik di area acara",
         "Berkolaborasi dalam tim keamanan 5 anggota"
       ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "PENGELOLA TEKNOLOGI INFORMASI",
+      "issuer": "Direktorat Jenderal Pemasyarakatan",
+      "period": "4 June 2026",
+      "image": "/uploads/certificates/cert_1785990622061.pdf",
+      "description": ""
+    },
+    {
+      "title": "GO-LANG FOR INTERMEDIATE",
+      "issuer": "Universitas Gunadarma",
+      "period": "19 February 2024",
+      "image": "/uploads/certificates/cert_1785990349571.pdf",
+      "description": ""
+    },
+    {
+      "title": "GO-LANG FOR BEGINNER",
+      "issuer": "Universitas Gunadarma",
+      "period": "20 February 2023",
+      "image": "/uploads/certificates/cert_1785990294282.pdf",
+      "description": ""
+    },
+    {
+      "title": "FUNDAMENTAL WEB PROGRAMMING",
+      "issuer": "Universitas Gunadarma",
+      "period": "22 August 2023",
+      "image": "/uploads/certificates/cert_1785990250231.pdf",
+      "description": ""
+    },
+    {
+      "title": "FUNDAMENTAL ERP",
+      "issuer": "Universitas Gunadarma",
+      "period": "21 February 2022",
+      "image": "/uploads/certificates/cert_1785990209148.pdf",
+      "description": ""
+    },
+    {
+      "title": "C# FOR INTERMEDIATE",
+      "issuer": "Universitas Gunadarma",
+      "period": "19 August 2023",
+      "image": "/uploads/certificates/cert_1785990160371.pdf",
+      "description": ""
+    },
+    {
+      "title": "C# FOR BEGINNER",
+      "issuer": "Universitas Gunadarma",
+      "period": "21 August 2023",
+      "image": "/uploads/certificates/cert_1785990114498.pdf",
+      "description": ""
+    },
+    {
+      "title": "Building Website using HTML 5",
+      "issuer": "Universitas Gunadarma",
+      "period": "4 April 2023",
+      "image": "/uploads/certificates/cert_1785990061042.pdf",
+      "description": ""
+    },
+    {
+      "title": "Front End Web & Back End",
+      "issuer": "Dicoding Indonesia",
+      "period": "30 June 2024",
+      "image": "/uploads/certificates/cert_1785989655078.pdf",
+      "description": ""
+    },
+    {
+      "title": "Back End",
+      "issuer": "Gunadarma IO",
+      "period": "15 March 2023",
+      "image": "/uploads/certificates/cert_1785989369003.pdf",
+      "description": ""
+    },
+    {
+      "title": "JavaScript Programming Language Fundamental",
+      "issuer": "Universitas Gunadarma",
+      "period": "10 March 2023",
+      "image": "/uploads/certificates/cert_1785989209569.pdf",
+      "description": ""
+    },
+    {
+      "title": "Building Website using HTML 5",
+      "issuer": "Universitas Gunadarma",
+      "period": "4 April 2023",
+      "image": "/uploads/certificates/cert_1785923219753.pdf",
+      "description": ""
+    },
+    {
+      "title": "“Build Your Skill in Society 5.0 UI/UX”",
+      "issuer": "BADAN EKSEKUTIF MAHASISWA FAKULTAS ILMU KOMPUTER DAN TEKNOLOGI  INFORMASI  UNIVERSITAS GUNADARMA",
+      "period": "26 May 2023",
+      "image": "/uploads/certificates/cert_1785923105822.pdf",
+      "description": ""
+    },
+    {
+      "title": "“Build Your Skill in Society 5.0 with Data Analyst”",
+      "issuer": "BADAN EKSEKUTIF MAHASISWA FAKULTAS ILMU KOMPUTER DAN TEKNOLOGI  INFORMASI  UNIVERSITAS GUNADARMA",
+      "period": "28 May 2023",
+      "image": "/uploads/certificates/cert_1785487492276.pdf",
+      "description": ""
+    },
+    {
+      "title": "Okupasi Pemrogram (Programmer)",
+      "issuer": "Lembaga Sertifikasi Profesi Universitas Gunadarma",
+      "period": "24 Juni 2025",
+      "image": "/uploads/certificates/cert_1785486928788.pdf",
+      "description": ""
     }
   ]
 }
