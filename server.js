@@ -62,7 +62,7 @@ const uploadCV = multer({
 // Setup Certificates Directory
 const certsDir = path.join(publicDir, 'uploads', 'certificates');
 if (!fs.existsSync(certsDir)) {
-  fs.mkdirSync(certsDir, { recursive: true });
+  //  fs.mkdirSync(certsDir, { recursive: true });
 }
 
 // Multer storage configuration for Certificate images (images only - for display)
@@ -89,7 +89,7 @@ const uploadCert = multer({
 // Setup Projects Directory
 const projDir = path.join(publicDir, 'uploads', 'projects');
 if (!fs.existsSync(projDir)) {
-  fs.mkdirSync(projDir, { recursive: true });
+  //  fs.mkdirSync(projDir, { recursive: true });
 }
 
 // Multer storage configuration for Project images
