@@ -13,29 +13,38 @@ document.addEventListener('DOMContentLoaded', () => {
     const sections = document.querySelectorAll('section, header');
     
     // Navbar scroll effect
+    let isScrolling = false;
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
+        if (!isScrolling) {
+            window.requestAnimationFrame(() => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+                isScrolling = false;
+            });
+            isScrolling = true;
         }
-        
-        // Active link highlighting
-        let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (scrollY >= (sectionTop - 200)) {
-                current = section.getAttribute('id');
-            }
-        });
+    });
 
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
-                link.classList.add('active');
+    // Active link highlighting using IntersectionObserver (Zero layout thrashing)
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                let current = entry.target.getAttribute('id');
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
             }
         });
+    }, { rootMargin: "-200px 0px -200px 0px" });
+
+    sections.forEach(section => {
+        sectionObserver.observe(section);
     });
     
     // Mobile menu toggle
@@ -244,50 +253,57 @@ document.addEventListener("keydown", function(event) {
     }
 });
 
-
-// ==================== PDF PREVIEW RENDERER ====================
-// Uses PDF.js to render the first page of the PDF into the canvas
+// ==================== PDF PREVIEW RENDERER (FAST & SMOOTH) ====================
 document.addEventListener("DOMContentLoaded", function() {
     const canvases = document.querySelectorAll("canvas.pdf-preview");
-    
-    canvases.forEach(canvas => {
-        const url = canvas.getAttribute("data-pdf-url");
-        if (!url || typeof pdfjsLib === "undefined") return;
-        
-        // Fetch and render the PDF
-        pdfjsLib.getDocument(url).promise.then(function(pdf) {
-            // Fetch the first page
-            return pdf.getPage(1);
-        }).then(function(page) {
-            const context = canvas.getContext("2d");
-            
-            // Render at a fixed scale suitable for a thumbnail
-            const viewport = page.getViewport({ scale: 1.0 });
-            
-            // Set canvas dimensions to match viewport
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
-            
-            const renderContext = {
-                canvasContext: context,
-                viewport: viewport
-            };
-            
-            // Render the page
-            page.render(renderContext).promise.then(function() {
-                // Add loaded class to fade it in
-                canvas.classList.add("loaded");
-                // Hide fallback icon
-                if (canvas.parentElement) {
-                    canvas.parentElement.classList.add("has-preview");
-                }
-            });
-        }).catch(function(error) {
-            console.error("Error rendering PDF preview:", error);
-            // Fallback icon remains visible if error
+    if (canvases.length === 0 || typeof pdfjsLib === "undefined") return;
+
+    // Render directly using Intersection Observer without artificial delays
+    const pdfObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const canvas = entry.target;
+                const url = canvas.getAttribute("data-pdf-url");
+                
+                if (!url) return;
+                
+                // Immediately start loading PDF in the background worker
+                pdfjsLib.getDocument(url).promise.then(function(pdf) {
+                    return pdf.getPage(1);
+                }).then(function(page) {
+                    const context = canvas.getContext("2d");
+                    // Scale down to 35% for fast rendering but decent quality
+                    const viewport = page.getViewport({ scale: 0.35 }); 
+                    
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    
+                    // Render using requestAnimationFrame to ensure it doesn't block painting
+                    requestAnimationFrame(() => {
+                        page.render({ canvasContext: context, viewport: viewport }).promise.then(() => {
+                            canvas.classList.add("loaded");
+                            canvas.classList.remove("loading");
+                            if (canvas.parentElement) canvas.parentElement.classList.add("has-preview");
+                        });
+                    });
+                }).catch(function(error) {
+                    console.error("PDF Render Error:", error);
+                    canvas.classList.remove("loading");
+                });
+                
+                observer.unobserve(canvas); // Only render once
+            }
         });
+    }, { rootMargin: "100px" }); // Start loading 100px before it comes into view!
+
+    canvases.forEach(canvas => {
+        pdfObserver.observe(canvas);
     });
 });
+
+
+
+
 
 // ==================== GALLERY MODAL ====================
 let currentExpIdx = -1;
@@ -392,46 +408,111 @@ document.addEventListener("keydown", function(event) {
 });
 
 
-// ==================== LANGUAGE TOGGLE ====================
+/// ==================== LANGUAGE TOGGLE (NATIVE INSTANT I18N) ====================
 const langToggle = document.getElementById("lang-toggle");
+
+const i18n = {
+    "en": {
+        "nav-home": "Home",
+        "nav-about": "About",
+        "nav-skills": "Skills",
+        "nav-experience": "Experience",
+        "nav-projects": "Projects",
+        "hero-hi": "Hi, I'm",
+        "hero-desc": "Information System Graduate & IT Professional",
+        "hero-contact": "Contact Me",
+        "hero-cv": "Preview CV",
+        "sec-about": "About",
+        "sec-me": "Me",
+        "sec-my": "My",
+        "sec-skills": "Skills",
+        "sec-skills-sub": "Technologies and tools I work with every day.",
+        "sec-experience": "Experience",
+        "sec-exp-sub": "My professional career journey.",
+        "sec-featured": "Featured",
+        "sec-projects": "Projects",
+        "sec-proj-sub": "Showcasing some of my best work.",
+        "sec-cert": "Certifications",
+        "sec-achieve": "& Achievements",
+        "sec-lets": "Let's",
+        "sec-work": "Work Together"
+    },
+    "id": {
+        "nav-home": "Beranda",
+        "nav-about": "Tentang",
+        "nav-skills": "Keahlian",
+        "nav-experience": "Pengalaman",
+        "nav-projects": "Proyek",
+        "hero-hi": "Halo, Saya",
+        "hero-desc": "Lulusan Sistem Informasi & IT Profesional",
+        "hero-contact": "Hubungi Saya",
+        "hero-cv": "Lihat CV",
+        "sec-about": "Tentang",
+        "sec-me": "Saya",
+        "sec-my": "Keahlian", // Wait, My Skills -> Keahlian Saya
+        "sec-skills": "Saya", 
+        "sec-skills-sub": "Teknologi dan tools yang saya gunakan sehari-hari.",
+        "sec-experience": "Pengalaman Saya", // My Experience -> Pengalaman Saya
+        "sec-exp-sub": "Perjalanan karir profesional saya.",
+        "sec-featured": "Proyek",
+        "sec-projects": "Unggulan",
+        "sec-proj-sub": "Menampilkan beberapa hasil karya terbaik saya.",
+        "sec-cert": "Sertifikasi",
+        "sec-achieve": "& Pencapaian",
+        "sec-lets": "Mari",
+        "sec-work": "Bekerja Sama"
+    }
+};
+
+function applyTranslations(lang) {
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang] && i18n[lang][key]) {
+            el.innerText = i18n[lang][key];
+        }
+    });
+}
 
 if (langToggle) {
     // Check local storage for language preference
-    const savedLang = localStorage.getItem("user_lang") || "id";
-    
-    // Update button UI
+    let savedLang = localStorage.getItem("user_lang") || "id";
+    let isTranslating = false;
+
+    // Update UI on load
     if (savedLang === "en") {
         langToggle.innerText = "EN";
         langToggle.classList.add("active-en");
+        applyTranslations("en");
     } else {
         langToggle.innerText = "ID";
         langToggle.classList.remove("active-en");
+        applyTranslations("id");
     }
-    
+
     langToggle.addEventListener("click", () => {
-        const currentLang = langToggle.innerText.trim();
-        const targetLang = currentLang === "ID" ? "en" : "id";
+        if (isTranslating) return;
+        isTranslating = true;
         
-        // 1. Tampilkan animasi loading agar user tahu proses sedang berjalan (instant feedback)
+        savedLang = localStorage.getItem("user_lang") || "id";
+        const targetLang = savedLang === "id" ? "en" : "id";
+        
         langToggle.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
-        
-        // 2. Simpan preferensi
         localStorage.setItem("user_lang", targetLang);
         
-        // 3. Set cookie untuk Google Translate
+        // Native UI instant translation
+        applyTranslations(targetLang);
+        
+        // Trigger widget Google Translate for dynamic content (JSON data)
         document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
         document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=" + location.hostname + "; path=/;";
-        document.cookie = `googtrans=/id/${targetLang}; path=/;`;
-        document.cookie = `googtrans=/id/${targetLang}; domain=${location.hostname}; path=/;`;
-        
-        // 4. Trigger widget Google Translate tanpa reload!
         const selectEl = document.querySelector(".goog-te-combo");
         if (selectEl) {
             selectEl.value = targetLang;
             selectEl.dispatchEvent(new Event("change", { bubbles: true, cancelable: true }));
         }
+
         
-        // 5. Kembalikan teks tombol setelah jeda (memberi waktu Google Translate bekerja)
+        // 5. Update UI instantly to feel super responsive
         setTimeout(() => {
             if (targetLang === "en") {
                 langToggle.innerText = "EN";
@@ -440,7 +521,8 @@ if (langToggle) {
                 langToggle.innerText = "ID";
                 langToggle.classList.remove("active-en");
             }
-        }, 600);
+            isTranslating = false;
+        }, 50);
     });
 }
 

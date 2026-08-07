@@ -18,15 +18,19 @@ const uploadDir = path.join(publicDir, 'images');
 const uploadsDir = path.join(publicDir, 'uploads');
 
 // Ensure directories and files exist
-//if (!fs.existsSync(dataDir)) {
-//  fs.mkdirSync(dataDir, { recursive: true });
-//}
-//if (!fs.existsSync(uploadDir)) {
-//  fs.mkdirSync(uploadDir, { recursive: true });
-//}
-//if (!fs.existsSync(uploadsDir)) {
-//  fs.mkdirSync(uploadsDir, { recursive: true });
-//}
+try {
+  if (!fs.existsSync(dataDir)) {
+    fs.mkdirSync(dataDir, { recursive: true });
+  }
+  if (!fs.existsSync(uploadDir)) {
+    fs.mkdirSync(uploadDir, { recursive: true });
+  }
+  if (!fs.existsSync(uploadsDir)) {
+    fs.mkdirSync(uploadsDir, { recursive: true });
+  }
+} catch (err) {
+  console.log('Skipping directory creation (read-only filesystem, e.g. Vercel)');
+}
 
 // Multer storage configuration for profile picture upload
 const storage = multer.diskStorage({
@@ -61,8 +65,12 @@ const uploadCV = multer({
 
 // Setup Certificates Directory
 const certsDir = path.join(publicDir, 'uploads', 'certificates');
-if (!fs.existsSync(certsDir)) {
-  //  fs.mkdirSync(certsDir, { recursive: true });
+try {
+  if (!fs.existsSync(certsDir)) {
+    fs.mkdirSync(certsDir, { recursive: true });
+  }
+} catch (err) {
+  // Ignore in read-only environment
 }
 
 // Multer storage configuration for Certificate images (images only - for display)
@@ -88,8 +96,12 @@ const uploadCert = multer({
 
 // Setup Projects Directory
 const projDir = path.join(publicDir, 'uploads', 'projects');
-if (!fs.existsSync(projDir)) {
-  //  fs.mkdirSync(projDir, { recursive: true });
+try {
+  if (!fs.existsSync(projDir)) {
+    fs.mkdirSync(projDir, { recursive: true });
+  }
+} catch (err) {
+  // Ignore in read-only environment
 }
 
 // Multer storage configuration for Project images

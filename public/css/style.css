@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
 
 :root {
   /* Cyber-Midnight Theme - Dark Mode Default */
@@ -164,8 +164,6 @@ a {
 .navbar.scrolled {
   padding: 12px 0;
   background: var(--bg-surface-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -476,8 +474,6 @@ a {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
   position: relative;
   overflow: hidden;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .timeline-content::before {
@@ -763,9 +759,7 @@ a {
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: var(--transition);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  transition: opacity 0.3s ease;
 }
 
 .cert-card:hover .cert-hover-overlay {
@@ -1110,17 +1104,7 @@ a {
   }
 }
 
-/* Scroll Animation */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.8s ease;
-}
 
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
 
 /* ==================== CERTIFICATION & MODAL UPDATES ==================== */
 .cert-card {
@@ -1650,8 +1634,8 @@ body {
    ============================================ */
 .reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: translateY(15px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
 }
 
 .reveal.active {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -32,11 +33,11 @@
             <a href="#home" class="nav-brand"><%= profile.initials %></a>
             
             <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#home" class="nav-link active" data-i18n="nav-home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-i18n="nav-about">About</a></li>
+                <li><a href="#skills" class="nav-link" data-i18n="nav-skills">Skills</a></li>
+                <li><a href="#experience" class="nav-link" data-i18n="nav-experience">Experience</a></li>
+                <li><a href="#projects" class="nav-link" data-i18n="nav-projects">Projects</a></li>
                 <li class="nav-controls">
                     <button class="lang-toggle notranslate" id="lang-toggle" aria-label="Toggle Language">ID</button>
                     <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
@@ -59,22 +60,22 @@
         </div>
         <div class="container hero-content">
             <div class="hero-text reveal">
-                <h1>Hi, I'm <br><span class="text-gradient"><%= profile.name %></span></h1>
-                <p><%= profile.title %></p>
+                <h1><span data-i18n="hero-hi">Hi, I'm</span> <br><span class="text-gradient"><%= profile.name %></span></h1>
+                <p data-i18n="hero-desc"><%= profile.title %></p>
                 
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-primary">
-                        Contact Me <i class="fa-solid fa-paper-plane"></i>
+                        <span data-i18n="hero-contact">Contact Me</span> <i class="fa-solid fa-paper-plane"></i>
                     </a>
                     <button onclick="openPdfModal('<%= profile.cv %>')" class="btn btn-outline">
-                        Preview CV <i class="fa-regular fa-eye"></i>
+                        <span data-i18n="hero-cv">Preview CV</span> <i class="fa-regular fa-eye"></i>
                     </button>
                 </div>
             </div>
             
-            <div class="hero-image-wrapper reveal" style="transition-delay: 0.2s;">
+            <div class="hero-image-wrapper reveal">
                 <div class="hero-image-backdrop"></div>
-                <img src="<%= profile.image %>" alt="<%= profile.name %>" class="hero-image">
+                <img src="<%= profile.image %>" alt="<%= profile.name %>" class="hero-image" fetchpriority="high">
             </div>
         </div>
     </header>
@@ -83,8 +84,8 @@
     <section id="about" class="section">
         <div class="container">
             <div class="section-header reveal">
-                <h2 class="section-title">About <span class="text-gradient">Me</span></h2>
-                <p class="section-subtitle">Information System Graduate & IT Professional</p>
+                <h2 class="section-title"><span data-i18n="sec-about">About</span> <span class="text-gradient" data-i18n="sec-me">Me</span></h2>
+                <p class="section-subtitle" data-i18n="hero-desc">Information System Graduate & IT Professional</p>
             </div>
             
             <div class="about-grid reveal">
@@ -111,8 +112,8 @@
     <section id="skills" class="section">
         <div class="container">
             <div class="section-header reveal">
-                <h2 class="section-title">My <span class="text-gradient">Skills</span></h2>
-                <p class="section-subtitle">Technologies and tools I work with every day.</p>
+                <h2 class="section-title"><span data-i18n="sec-my">My</span> <span class="text-gradient" data-i18n="sec-skills">Skills</span></h2>
+                <p class="section-subtitle" data-i18n="sec-skills-sub">Technologies and tools I work with every day.</p>
             </div>
             
             <div class="skills-container reveal">
@@ -156,8 +157,8 @@
     <section id="experience" class="section">
         <div class="container">
             <div class="section-header reveal">
-                <h2 class="section-title">My <span class="text-gradient">Experience</span></h2>
-                <p class="section-subtitle">My professional career journey.</p>
+                <h2 class="section-title"><span data-i18n="sec-my">My</span> <span class="text-gradient" data-i18n="sec-experience">Experience</span></h2>
+                <p class="section-subtitle" data-i18n="sec-exp-sub">My professional career journey.</p>
             </div>
             
             <div class="timeline reveal">
@@ -209,8 +210,8 @@
     <section id="projects" class="section">
         <div class="container">
             <div class="section-header reveal">
-                <h2 class="section-title">Featured <span class="text-gradient">Projects</span></h2>
-                <p class="section-subtitle">Showcasing some of my best work.</p>
+                <h2 class="section-title"><span data-i18n="sec-featured">Featured</span> <span class="text-gradient" data-i18n="sec-projects">Projects</span></h2>
+                <p class="section-subtitle" data-i18n="sec-proj-sub">Showcasing some of my best work.</p>
             </div>
             
             <div class="projects-grid">
@@ -255,7 +256,7 @@
     <section id="certifications" class="section">
         <div class="container">
             <div class="section-header reveal">
-                <h2 class="section-title"><span class="text-gradient">Certifications</span> & Achievements</h2>
+                <h2 class="section-title"><span class="text-gradient" data-i18n="sec-cert">Certifications</span> <span data-i18n="sec-achieve">& Achievements</span></h2>
             </div>
             
             <div class="certs-grid" id="certifications-grid">
@@ -297,7 +298,7 @@
     <section id="contact" class="section">
         <div class="container reveal">
             <div class="contact-wrapper">
-                <h2>Let's <span class="text-gradient">Work Together</span></h2>
+                <h2><span data-i18n="sec-lets">Let's</span> <span class="text-gradient" data-i18n="sec-work">Work Together</span></h2>
                 <p style="color: var(--tx-2); font-size: 1.1rem; max-width: 500px; margin: 0 auto;">
                     Have an exciting project in mind or just want to say hi? Feel free to reach out to me!
                 </p>
@@ -331,10 +332,10 @@
     <div id="google_translate_element" style="display: none;"></div>
     <script type="text/javascript">
         function googleTranslateElementInit() {
-            new google.translate.TranslateElement({pageLanguage: 'id', includedLanguages: 'en,id', autoDisplay: false}, 'google_translate_element');
+            new google.translate.TranslateElement({pageLanguage: 'auto', includedLanguages: 'en,id', autoDisplay: false}, 'google_translate_element');
         }
     </script>
-    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
 
     <!-- PDF MODAL -->
     <div id="pdf-modal" class="modal">
@@ -359,15 +360,14 @@
     
     <!-- PDF.js for rendering certificate previews -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js" defer></script>
-    <script>
-        // Wait for deferred PDF.js to load before configuring
-        window.addEventListener('DOMContentLoaded', function() {
+    <script defer>
+        document.addEventListener("DOMContentLoaded", function() {
             if (typeof pdfjsLib !== 'undefined') {
                 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
             }
         });
     </script>
-    
+
     <!-- GALLERY MODAL -->
     <div id="gallery-modal" class="gallery-modal">
         <div class="gallery-modal-backdrop" onclick="closeGalleryModal()"></div>

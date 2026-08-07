@@ -288,7 +288,25 @@
       "color": "linear-gradient(135deg, #1a56db, #0ea5e9)",
       "icon": "fa-solid fa-store",
       "link": "https://propas.kemandirian.com/",
-      "source": "#"
+      "source": "https://github.com/Amarsyah22/project-web-nodejs-amar"
+    },
+    {
+      "title": "Personal Portfolio & Admin System",
+      "description": "Website portofolio pribadi interaktif dengan fitur dark mode, multi-bahasa, animasi scroll, dan sistem dashboard admin mandiri (tanpa database eksternal) untuk mengelola konten secara dinamis.",
+      "category": "web",
+      "tags": [
+        "Node.js",
+        "Express",
+        "EJS",
+        "CSS3",
+        "JavaScript",
+        "Responsive"
+      ],
+      "image": "",
+      "color": "linear-gradient(135deg, #8b5cf6, #ec4899)",
+      "icon": "fa-solid fa-laptop-code",
+      "link": "https://portofolio-amarsyah.vercel.app/",
+      "source": "https://github.com/Amarsyah22/Portofolio"
     }
   ],
   "education": [
